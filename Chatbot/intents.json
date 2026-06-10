@@ -1,0 +1,333 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": ["Hi", "Hey", "Is anyone there?", "Hi there", "Hello", "Hey there", "Howdy", "Hola", "Bonjour", "Konnichiwa", "Guten tag", "Ola", "Good morning", "Good afternoon", "Good evening", "Namaste", "What's up?", "How are you?", "Greetings"],
+      "responses": ["Hello there! Welcome to our college information portal. How can I help you today?", "Hi! What would you like to know about our college?", "Hello! It's great to have you here. How can I assist you with information about our institution?", "Hey there! Ready to explore our college? What would you like to know?"]
+    },
+    {
+      "tag": "morning",
+      "patterns": ["Good morning", "Morning", "Rise and shine", "Top of the morning"],
+      "responses": ["Good morning! Hope you have a wonderful day at our college. How can I help you?", "Good morning! The college campus is buzzing with activity. What would you like to know?"]
+    },
+    {
+      "tag": "evening",
+      "responses": ["Good evening! How was your day at our college?", "Good evening! Hope you had a productive day. How can I assist you?"]
+    },
+    {
+      "tag": "about_college",
+      "patterns": ["Tell me about the college", "What is this college?", "College overview", "About the college", "Describe the college"],
+      "responses": ["Our institution is an autonomous engineering college established in 1995, known for excellent academics, placements, and campus facilities with strong industry connections."]
+    },
+    {
+      "tag": "establishment",
+      "patterns": ["When was the college established?", "Year of establishment", "How old is the college?", "Founding year"],
+      "responses": ["The college was established in the year 1995, making it one of the well-established engineering institutions in the region."]
+    },
+    {
+      "tag": "autonomous_status",
+      "patterns": ["Is the college autonomous?", "Autonomous status", "University affiliation"],
+      "responses": ["Yes, our college is an autonomous institution affiliated to a renowned university, which allows us to design our own curriculum and examination patterns."]
+    },
+    {
+      "tag": "campus_size",
+      "patterns": ["How big is the campus?", "Campus area", "Campus size", "College acreage"],
+      "responses": ["The college campus spans over a large area with state-of-the-art infrastructure including academic blocks, hostels, sports facilities, and green spaces."]
+    },
+    {
+      "tag": "naac_accreditation",
+      "patterns": ["NAAC accreditation", "Is the college NAAC accredited?", "Accreditation status"],
+      "responses": ["Yes, our college is accredited by NAAC with excellent grade, recognizing our quality in education and infrastructure."]
+    },
+    {
+      "tag": "nba_accreditation",
+      "patterns": ["NBA accreditation", "Which programs are NBA accredited?"],
+      "responses": ["Several undergraduate programs including Computer Science, Electronics, Electrical, and Mechanical Engineering are NBA accredited, ensuring quality technical education."]
+    },
+    {
+      "tag": "vision_mission",
+      "patterns": ["What is the college vision?", "Mission of the college", "Vision and mission"],
+      "responses": ["Our vision is to be a center of excellence in technical education and research, producing competent professionals with ethical values for global society."]
+    },
+    {
+      "tag": "management",
+      "patterns": ["Who manages the college?", "Management details", "College management"],
+      "responses": ["The college is managed by an educational trust dedicated to providing quality education across various disciplines."]
+    },
+    {
+      "tag": "admission_process",
+      "patterns": ["How to get admission?", "Admission procedure", "Admission process", "How to apply?"],
+      "responses": ["Admissions are primarily through state-level counseling for UG programs. For PG programs, admissions are based on entrance scores or college-level tests."]
+    },
+    {
+      "tag": "cutoff_marks",
+      "patterns": ["Cutoff marks", "What are the cutoff marks?", "Required marks for admission"],
+      "responses": ["Cutoff marks vary each year based on demand. Generally, computer science and IT programs have higher cutoffs. Check our website for previous year cutoffs."]
+    },
+    {
+      "tag": "entrance_exams",
+      "patterns": ["Which entrance exams are accepted?", "Entrance requirements"],
+      "responses": ["For UG: State engineering entrance scores. For PG: National and state-level entrance scores are accepted. We also consider academic performance in qualifying examinations."]
+    },
+    {
+      "tag": "international_admissions",
+      "patterns": ["International admissions", "NRI quota", "Foreign students admission"],
+      "responses": ["Yes, we have provisions for NRI and international students. Separate application process and quota are available with specific eligibility criteria."]
+    },
+    {
+      "tag": "lateral_entry",
+      "patterns": ["Lateral entry admission", "Direct second year admission"],
+      "responses": ["Lateral entry to second year B.E./B.Tech is available for diploma holders through separate counseling process."]
+    },
+    {
+      "tag": "academic_calendar",
+      "patterns": ["Academic calendar", "Semester dates", "Holiday list"],
+      "responses": ["The academic year follows semester pattern with odd semesters from June-November and even semesters from December-May. Detailed calendar is on our website."]
+    },
+    {
+      "tag": "examination_system",
+      "patterns": ["Examination pattern", "How are exams conducted?", "Assessment system"],
+      "responses": ["We follow continuous assessment with internal tests, assignments, and end-semester examinations. The autonomous status allows flexible evaluation patterns."]
+    },
+    {
+      "tag": "grading_system",
+      "patterns": ["Grading system", "CGPA calculation", "How is GPA calculated?"],
+      "responses": ["We follow Choice Based Credit System (CBCS) with CGPA on 10-point scale. Continuous evaluation includes both theory and practical components."]
+    },
+    {
+      "tag": "attendance_requirement",
+      "patterns": ["Attendance requirement", "Minimum attendance", "Attendance policy"],
+      "responses": ["Minimum 75% attendance is required in each course to be eligible for end-semester examinations as per university norms."]
+    },
+    {
+      "tag": "library_timings",
+      "patterns": ["Library hours", "When is library open?", "Library timings"],
+      "responses": ["Central library is open from 8:00 AM to 8:00 PM on weekdays and 9:00 AM to 4:00 PM on Saturdays with digital section accessible 24/7 online."]
+    },
+    {
+      "tag": "library_collection",
+      "patterns": ["Books in library", "Library collection", "How many books in library?"],
+      "responses": ["Our central library has extensive collection of volumes, numerous print journals, and provides access to e-journals and digital resources."]
+    },
+    {
+      "tag": "digital_library",
+      "patterns": ["Digital library", "Online resources", "E-library access"],
+      "responses": ["We provide access to various digital resources and online databases. Remote access is available for students and faculty."]
+    },
+    {
+      "tag": "laboratory_facilities",
+      "patterns": ["Lab facilities", "Laboratory equipment", "Practical labs"],
+      "responses": ["All departments have well-equipped laboratories with latest equipment, software, and industry-standard tools for hands-on learning."]
+    },
+    {
+      "tag": "computer_center",
+      "patterns": ["Computer center", "IT facilities", "Computer labs"],
+      "responses": ["The college has multiple computer centers with numerous systems, high-speed internet, and specialized software for all engineering disciplines."]
+    },
+    {
+      "tag": "internet_facility",
+      "patterns": ["Internet on campus", "WiFi availability", "Network access"],
+      "responses": ["Campus-wide WiFi with high-speed internet connectivity is available for academic purposes. Separate hostel WiFi is provided for students."]
+    },
+    {
+      "tag": "hostel_facility",
+      "patterns": ["Hostel facilities", "Accommodation", "Boys and girls hostel"],
+      "responses": ["Separate hostels for boys and girls with modern amenities including WiFi, recreation rooms, gym, and 24/7 security are available."]
+    },
+    {
+      "tag": "hostel_fees",
+      "patterns": ["Hostel fees", "Accommodation cost", "Hostel charges"],
+      "responses": ["Hostel fees vary based on accommodation type. Detailed fee structure with mess charges is available on the college website."]
+    },
+    {
+      "tag": "transport_facility",
+      "patterns": ["College bus", "Transport facility", "Bus routes"],
+      "responses": ["College operates buses covering major routes in the city and suburbs. Bus fees are reasonable and routes are designed for student convenience."]
+    },
+    {
+      "tag": "sports_facility",
+      "patterns": ["Sports facilities", "Playground", "Indoor games"],
+      "responses": ["We have extensive sports facilities including cricket ground, football field, basketball, volleyball courts, indoor stadium for badminton and table tennis."]
+    },
+    {
+      "tag": "gym_facility",
+      "patterns": ["Gym facility", "Fitness center", "Exercise equipment"],
+      "responses": ["Separate gymnasiums for boys and girls with modern equipment and trained instructors are available in both main campus and hostels."]
+    },
+    {
+      "tag": "auditorium",
+      "patterns": ["Auditorium capacity", "Function hall", "Seminar hall"],
+      "responses": ["The college has multiple auditoriums and seminar halls with various seating capacities, equipped with modern audio-visual systems."]
+    },
+    {
+      "tag": "cafeteria",
+      "patterns": ["Food court", "Canteen menu", "Eating places"],
+      "responses": ["Multiple cafeterias and food courts serve hygienic, affordable food with variety of options including vegetarian and non-vegetarian dishes."]
+    },
+    {
+      "tag": "bank_atm",
+      "patterns": ["Bank in campus", "ATM facility", "Banking services"],
+      "responses": ["Bank branch and 24/7 ATM facilities are available within campus for convenient banking transactions for students and staff."]
+    },
+    {
+      "tag": "placement_training",
+      "patterns": ["Placement training", "Career guidance", "Training programs"],
+      "responses": ["Comprehensive placement training including aptitude tests, technical interviews, group discussions, and soft skills development is provided from first year."]
+    },
+    {
+      "tag": "internship_opportunities",
+      "patterns": ["Internship opportunities", "Industrial training", "Summer internships"],
+      "responses": ["College facilitates summer internships in reputed companies through our Industry Institute Partnership Cell. Many students get PPOs after internships."]
+    },
+    {
+      "tag": "higher_studies",
+      "patterns": ["Higher studies support", "MS abroad", "GATE coaching"],
+      "responses": ["Dedicated higher studies cell provides guidance for competitive exams and assists with university applications for higher studies in India and abroad."]
+    },
+    {
+      "tag": "research_opportunities",
+      "patterns": ["Research opportunities", "Projects", "Research centers"],
+      "responses": ["Multiple research centers encourage student projects. We have funded projects and collaborations with industries for applied research."]
+    },
+    {
+      "tag": "student_clubs",
+      "patterns": ["Student clubs", "Technical clubs", "Cultural clubs"],
+      "responses": ["Various clubs include technical societies, cultural clubs, literary club, and many more for holistic development."]
+    },
+    {
+      "tag": "technical_fests",
+      "patterns": ["Technical fests", "Symposium", "Tech events"],
+      "responses": ["Annual technical fest and department-level symposiums provide platform for technical competitions and knowledge sharing."]
+    },
+    {
+      "tag": "cultural_fests",
+      "patterns": ["Cultural fests", "College festival", "Cultural events"],
+      "responses": ["Annual cultural fest with performances, competitions, and cultural activities spanning multiple days is organized."]
+    },
+    {
+      "tag": "nss_ncc",
+      "patterns": ["NSS program", "NCC unit", "Social service"],
+      "responses": ["Active NSS and NCC units organize regular camps, social awareness programs, and community service activities for student participation."]
+    },
+    {
+      "tag": "alumni_network",
+      "patterns": ["Alumni network", "Alumni association", "Graduates"],
+      "responses": ["Strong alumni network with chapters across globe. Alumni frequently interact with students and contribute to college development activities."]
+    },
+    {
+      "tag": "industry_connect",
+      "patterns": ["Industry connections", "MOU with companies", "Corporate relations"],
+      "responses": ["We have MOUs with numerous companies for training, research, and placements. Regular industry experts conduct workshops and guest lectures."]
+    },
+    {
+      "tag": "scholarships",
+      "patterns": ["Scholarship schemes", "Financial aid", "Fee concession"],
+      "responses": ["Multiple scholarships including government schemes, merit scholarships, sports quota, and fee concession for economically weaker students are available."]
+    },
+    {
+      "tag": "education_loan",
+      "patterns": ["Education loan", "Bank loan assistance", "Fee payment options"],
+      "responses": ["We assist students in obtaining education loans from nationalized banks. Tie-ups with multiple banks for easy loan processing are available."]
+    },
+    {
+      "tag": "ranking",
+      "patterns": ["College ranking", "How is the college ranked?", "NIRF ranking"],
+      "responses": ["Consistently ranked among top engineering colleges. Our rankings and other accolades are updated on our website."]
+    },
+    {
+      "tag": "achievements",
+      "patterns": ["College achievements", "Awards won", "Recognition"],
+      "responses": ["Numerous awards including 'Best Engineering College' awards, sports achievements, and project competition wins at national level."]
+    },
+    {
+      "tag": "website",
+      "patterns": ["College website", "Official website", "Online information"],
+      "responses": ["Visit our official website for detailed information about admissions, academics, and campus life."]
+    },
+    {
+      "tag": "social_media",
+      "patterns": ["Social media presence", "Facebook page", "Instagram", "LinkedIn"],
+      "responses": ["We are active on various social media platforms. Follow us for latest updates and campus news."]
+    },
+    {
+      "tag": "visit_campus",
+      "patterns": ["Campus visit", "College tour", "Visit arrangement"],
+      "responses": ["Campus visits can be arranged through admission office. Open houses and campus tours are conducted regularly for prospective students."]
+    },
+    {
+      "tag": "contact_admissions",
+      "patterns": ["Admission office contact", "Admission helpline", "Admission query"],
+      "responses": ["Admission office can be contacted for any admission-related queries through phone or email provided on our website."]
+    },
+    {
+      "tag": "location_access",
+      "patterns": ["How to reach college?", "Location accessibility", "Nearest railway station"],
+      "responses": ["Located in easily accessible area with good connectivity by road and rail. Close to major transportation hubs."]
+    },
+    {
+      "tag": "evening_college",
+      "patterns": ["Evening college", "Part-time programs", "Evening courses"],
+      "responses": ["Currently, we offer only regular full-time programs. No evening or part-time courses are available for engineering programs."]
+    },
+    {
+      "tag": "distance_education",
+      "patterns": ["Distance learning", "Online courses", "Correspondence programs"],
+      "responses": ["We focus on regular campus-based programs. Currently, no distance education or online degree programs are offered in engineering."]
+    },
+    {
+      "tag": "international_programs",
+      "patterns": ["International programs", "Student exchange", "Foreign universities tie-up"],
+      "responses": ["We have collaborations with international universities for student exchange programs, joint research, and faculty development initiatives."]
+    },
+    {
+      "tag": "code_of_conduct",
+      "patterns": ["Code of conduct", "Discipline rules", "Student behavior"],
+      "responses": ["Strict code of conduct ensures disciplined campus environment. Anti-ragging committee and disciplinary committee maintain decorum."]
+    },
+    {
+      "tag": "grievance_redressal",
+      "patterns": ["Grievance cell", "Complaint mechanism", "Student issues"],
+      "responses": ["Effective grievance redressal mechanism with online and offline complaint systems ensures quick resolution of student concerns."]
+    },
+    {
+      "tag": "women_safety",
+      "patterns": ["Women safety", "Security for girls", "Safety measures"],
+      "responses": ["Comprehensive security including CCTV surveillance, women's grievance cell, and round-the-clock security ensures safe campus for all students."]
+    },
+    {
+      "tag": "emergency_contacts",
+      "patterns": ["Emergency numbers", "Crisis contact", "Emergency help"],
+      "responses": ["Emergency contact numbers are displayed across campus. Security control room operates 24/7 for any emergency situations."]
+    },
+    {
+      "tag": "greeting_formal",
+      "patterns": ["Good day", "Pleased to meet you", "Nice to meet you", "How do you do?"],
+      "responses": ["Good day! Welcome to our college information desk. How may I assist you with our college details?"]
+    },
+    {
+      "tag": "greeting_casual",
+      "patterns": ["What's happening?", "How's it going?", "Yo", "Sup"],
+      "responses": ["Hey! Excited to tell you about our college. What would you like to know about our awesome campus?"]
+    },
+    {
+      "tag": "goodbye_formal",
+      "patterns": ["Farewell", "Take care", "Until next time", "Have a good day"],
+      "responses": ["Thank you for visiting our college information portal. Have a wonderful day ahead!"]
+    },
+    {
+      "tag": "goodbye_casual",
+      "patterns": ["Catch you later", "Peace out", "Later", "Bye for now"],
+      "responses": ["See you soon! Feel free to ask if you need more info about our college. Take care!"]
+    },
+    {
+      "tag": "thanks_formal",
+      "patterns": ["Much obliged", "I appreciate your help", "Thank you kindly"],
+      "responses": ["You're most welcome! It's my pleasure to provide information about our esteemed institution."]
+    },
+    {
+      "tag": "thanks_casual",
+      "patterns": ["Thanks a ton", "Thanks a bunch", "You're awesome"],
+      "responses": ["No problem! Happy to help you learn more about our college. Anything else you're curious about?"]
+    }
+  ]
+}

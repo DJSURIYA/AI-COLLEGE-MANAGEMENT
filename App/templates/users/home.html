@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>College</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <!-- Favicon -->
+    <link href="/static/img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="/static/lib/animate/animate.min.css" rel="stylesheet">
+    <link href="/static/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="/static/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="/static/css/style.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Spinner Start -->
+    <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+            <span class="sr-only">Loading...</span>
+        </div>
+    </div>
+    <!-- Spinner End -->
+
+
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-lg bg-white navbar-light shadow sticky-top p-0">
+        <a href="/" class="navbar-brand d-flex align-items-center px-4 px-lg-5">
+            <h2 class="m-0 text-primary"><i class="fa fa-book me-3"></i>College</h2>
+        </a>
+        <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+            <div class="navbar-nav ms-auto p-4 p-lg-0">
+                {% if user.is_authenticated %}
+                <a href="/" class="nav-item nav-link active">Home</a>
+                <a href="{% url 'add_emp' %}" class="nav-item nav-link">Add Student</a>
+                <a href="{% url 'add_photos' %}" class="nav-item nav-link">Add Image</a>
+           
+                <a href="{% url 'select_period' %}" class="nav-item nav-link"> Take Attendance</a>
+                 <a href="{% url 'attendance_history' %}" class="nav-item nav-link">Attendance History</a>
+
+                
+                <a href="{% url 'teacher-od-requests' %}" class="nav-item nav-link">OD Process</a>
+                <a href="{% url 'upload_marksheet' %}" class="nav-item nav-link">Upload Marksheet</a>
+                <a href="{% url 'create-event' %}" class="nav-item nav-link">Add Events</a>
+                   <a href="{% url 'event-list' %}" class="nav-item nav-link">Events List</a>
+             
+     
+          
+
+               
+
+            </div>
+            <a href="{% url 'logout_view' %}" class="btn btn-primary py-4 px-lg-5 d-none d-lg-block">Logout<i class="fa fa-arrow-right ms-3"></i></a>
+               {% else %}
+                <a href="{% url 'users-register' %}" class="btn btn-primary py-4 px-lg-5 d-none d-lg-block">Register<i class="fa fa-arrow-right ms-3"></i></a>
+            {% endif %}
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+
+    <!-- Carousel Start -->
+   <div class="container-fluid p-0 mb-5">
+    <div class="owl-carousel header-carousel position-relative">
+        <div class="owl-carousel-item position-relative">
+            <img class="img-fluid" src="/static/img/carousel-1.jpg" alt="">
+            <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center" style="background: rgba(24, 29, 56, .7);">
+                <div class="container">
+                    <div class="row justify-content-start">
+                        <div class="col-sm-10 col-lg-8">
+                            <h5 class="text-primary text-uppercase mb-3 animated slideInDown">Smart Attendance System</h5>
+                            <h1 class="display-3 text-white animated slideInDown">Automate Your Classroom Attendance</h1>
+                            <p class="fs-5 text-white mb-4 pb-2">Easily track student attendance using face recognition technology. Manage daily records, view history, and generate reports efficiently without manual effort.</p>
+                            {% if user.is_authenticated %}
+                                <a href="{% url 'select_period' %}" class="btn btn-primary py-md-3 px-md-5 me-3 animated slideInLeft">Take Attendance</a>
+                                <a href="{% url 'attendance_history' %}" class="btn btn-light py-md-3 px-md-5 animated slideInRight">Attendance History</a>
+                            {% else %}
+                                <a href="{% url 'login' %}" class="btn btn-primary py-md-3 px-md-5 me-3 animated slideInLeft">Teacher Login</a>
+                                <a href="{% url 'student-login' %}" class="btn btn-light py-md-3 px-md-5 animated slideInRight">Student Login</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="owl-carousel-item position-relative">
+            <img class="img-fluid" src="/static/img/carousel-2.jpg" alt="">
+            <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center" style="background: rgba(24, 29, 56, .7);">
+                <div class="container">
+                    <div class="row justify-content-start">
+                        <div class="col-sm-10 col-lg-8">
+                            <h5 class="text-primary text-uppercase mb-3 animated slideInDown">Real-Time Attendance</h5>
+                            <h1 class="display-3 text-white animated slideInDown">Monitor Students Effortlessly</h1>
+                            <p class="fs-5 text-white mb-4 pb-2">Our system provides instant attendance marking, historical reports, and analytics. Save time and improve classroom management with modern technology.</p>
+                            {% if user.is_authenticated %}
+                                <a href="{% url 'select_period' %}" class="btn btn-primary py-md-3 px-md-5 me-3 animated slideInLeft">Take Attendance</a>
+                                <a href="{% url 'attendance_history' %}" class="btn btn-light py-md-3 px-md-5 animated slideInRight">Attendance History</a>
+                            {% else %}
+                                <a href="{% url 'login' %}" class="btn btn-primary py-md-3 px-md-5 me-3 animated slideInLeft">Teacher Login</a>
+                                <a href="{% url 'student-login' %}" class="btn btn-light py-md-3 px-md-5 animated slideInRight">Student Login</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Carousel End -->
+{% if user.is_authenticated %}
+
+    <!-- Service Start -->
+  <div class="container-xxl py-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="service-item text-center pt-3">
+                    <div class="p-4">
+                        <i class="fa fa-3x fa-users text-primary mb-4"></i>
+                        <h5 class="mb-3">Student Management</h5>
+                        <p>Easily add, update, and manage student information for accurate attendance tracking.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.3s">
+                <div class="service-item text-center pt-3">
+                    <div class="p-4">
+                        <i class="fa fa-3x fa-camera text-primary mb-4"></i>
+                        <h5 class="mb-3">Face Recognition</h5>
+                        <p>Automated attendance marking using real-time face recognition for accuracy and speed.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.5s">
+                <div class="service-item text-center pt-3">
+                    <div class="p-4">
+                        <i class="fa fa-3x fa-chart-line text-primary mb-4"></i>
+                        <h5 class="mb-3">Attendance Analytics</h5>
+                        <p>Generate reports and visualize attendance trends for better classroom management.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.7s">
+                <div class="service-item text-center pt-3">
+                    <div class="p-4">
+                        <i class="fa fa-3x fa-file-alt text-primary mb-4"></i>
+                        <h5 class="mb-3">History & Reports</h5>
+                        <p>Access historical attendance records and export detailed reports for audits or review.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Service End -->
+
+
+    <!-- About Start -->
+  <div class="container-xxl py-5">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="min-height: 400px;">
+                <div class="position-relative h-100">
+                    <img class="img-fluid position-absolute w-100 h-100" src="/static/img/about.jpg" alt="" style="object-fit: cover;">
+                </div>
+            </div>
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+                <h6 class="section-title bg-white text-start text-primary pe-3">About Our Project</h6>
+                <h1 class="mb-4">Welcome to Smart Attendance System</h1>
+                <p class="mb-4">Our project is designed to simplify and automate attendance tracking in schools and colleges. Using modern face recognition technology, it ensures accurate and efficient attendance marking for students.</p>
+                <p class="mb-4">Teachers and administrators can monitor attendance, generate detailed reports, and access historical data in just a few clicks. The system reduces manual work and provides actionable insights to improve classroom management.</p>
+                <div class="row gy-2 gx-4 mb-4">
+                    <div class="col-sm-6">
+                        <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>Automated Attendance</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>Face Recognition</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>Student Management</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>Attendance Analytics</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>Reports & History</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>Easy Access</p>
+                    </div>
+                </div>
+                <a class="btn btn-primary py-3 px-5 mt-2" href="#">Read More</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- About End -->
+
+
+    <!-- Categories Start -->
+    <div class="container-xxl py-5 category">
+    <div class="container">
+        <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+            <h6 class="section-title bg-white text-center text-primary px-3">Modules</h6>
+            <h1 class="mb-5">Project Features</h1>
+        </div>
+        <div class="row g-3">
+            <div class="col-lg-7 col-md-6">
+                <div class="row g-3">
+                    <div class="col-lg-12 col-md-12 wow zoomIn" data-wow-delay="0.1s">
+                        <a class="position-relative d-block overflow-hidden" href="">
+                            <img class="img-fluid" src="/static/img/cat-1.jpg" alt="">
+                            <div class="bg-white text-center position-absolute bottom-0 end-0 py-2 px-3" style="margin: 1px;">
+                                <h5 class="m-0">Student Management</h5>
+                                <small class="text-primary">Manage student records</small>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-lg-6 col-md-12 wow zoomIn" data-wow-delay="0.3s">
+                        <a class="position-relative d-block overflow-hidden" href="">
+                            <img class="img-fluid" src="/static/img/cat-2.jpg" alt="">
+                            <div class="bg-white text-center position-absolute bottom-0 end-0 py-2 px-3" style="margin: 1px;">
+                                <h5 class="m-0">Attendance Tracking</h5>
+                                <small class="text-primary">Automated attendance</small>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-lg-6 col-md-12 wow zoomIn" data-wow-delay="0.5s">
+                        <a class="position-relative d-block overflow-hidden" href="">
+                            <img class="img-fluid" src="/static/img/cat-3.jpg" alt="">
+                            <div class="bg-white text-center position-absolute bottom-0 end-0 py-2 px-3" style="margin: 1px;">
+                                <h5 class="m-0">Face Recognition</h5>
+                                <small class="text-primary">Secure login</small>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5 col-md-6 wow zoomIn" data-wow-delay="0.7s" style="min-height: 350px;">
+                <a class="position-relative d-block h-100 overflow-hidden" href="">
+                    <img class="img-fluid position-absolute w-100 h-100" src="/static/img/cat-4.jpg" alt="" style="object-fit: cover;">
+                    <div class="bg-white text-center position-absolute bottom-0 end-0 py-2 px-3" style="margin:  1px;">
+                        <h5 class="m-0">Reports & Analytics</h5>
+                        <small class="text-primary">View detailed history</small>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Categories Start -->
+
+
+    <!-- Courses Start -->
+   <div class="container-xxl py-5">
+    <div class="container">
+        <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+            <h6 class="section-title bg-white text-center text-primary px-3">Modules</h6>
+            <h1 class="mb-5">Project Highlights</h1>
+        </div>
+        <div class="row g-4 justify-content-center">
+            
+            <!-- Student Management -->
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="course-item bg-light">
+                    <div class="position-relative overflow-hidden">
+                        <img class="img-fluid" src="/static/img/course-1.jpg" alt="">
+                        <div class="w-100 d-flex justify-content-center position-absolute bottom-0 start-0 mb-4">
+                            <a href="#" class="flex-shrink-0 btn btn-sm btn-primary px-3 border-end" style="border-radius: 30px 0 0 30px;">Read More</a>
+                            <a href="#" class="flex-shrink-0 btn btn-sm btn-primary px-3" style="border-radius: 0 30px 30px 0;">Explore</a>
+                        </div>
+                    </div>
+                    <div class="text-center p-4 pb-0">
+                        <h5 class="mb-4">Student Management</h5>
+                        <p>Efficiently add, edit, and manage student records with ease.</p>
+                    </div>
+                    <div class="d-flex border-top">
+                        <small class="flex-fill text-center border-end py-2"><i class="fa fa-users text-primary me-2"></i>All Students</small>
+                        <small class="flex-fill text-center border-end py-2"><i class="fa fa-id-card text-primary me-2"></i>Records</small>
+                        <small class="flex-fill text-center py-2"><i class="fa fa-edit text-primary me-2"></i>Manage</small>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Attendance Tracking -->
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                <div class="course-item bg-light">
+                    <div class="position-relative overflow-hidden">
+                        <img class="img-fluid" src="/static/img/course-2.jpg" alt="">
+                        <div class="w-100 d-flex justify-content-center position-absolute bottom-0 start-0 mb-4">
+                            <a href="#" class="flex-shrink-0 btn btn-sm btn-primary px-3 border-end" style="border-radius: 30px 0 0 30px;">Read More</a>
+                            <a href="#" class="flex-shrink-0 btn btn-sm btn-primary px-3" style="border-radius: 0 30px 30px 0;">Explore</a>
+                        </div>
+                    </div>
+                    <div class="text-center p-4 pb-0">
+                        <h5 class="mb-4">Attendance Tracking</h5>
+                        <p>Mark and monitor student attendance in real-time with ease.</p>
+                    </div>
+                    <div class="d-flex border-top">
+                        <small class="flex-fill text-center border-end py-2"><i class="fa fa-clock text-primary me-2"></i>Real-time</small>
+                        <small class="flex-fill text-center border-end py-2"><i class="fa fa-check-circle text-primary me-2"></i>Records</small>
+                        <small class="flex-fill text-center py-2"><i class="fa fa-chart-line text-primary me-2"></i>Reports</small>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Face Recognition -->
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
+                <div class="course-item bg-light">
+                    <div class="position-relative overflow-hidden">
+                        <img class="img-fluid" src="/static/img/course-3.jpg" alt="">
+                        <div class="w-100 d-flex justify-content-center position-absolute bottom-0 start-0 mb-4">
+                            <a href="#" class="flex-shrink-0 btn btn-sm btn-primary px-3 border-end" style="border-radius: 30px 0 0 30px;">Read More</a>
+                            <a href="#" class="flex-shrink-0 btn btn-sm btn-primary px-3" style="border-radius: 0 30px 30px 0;">Explore</a>
+                        </div>
+                    </div>
+                    <div class="text-center p-4 pb-0">
+                        <h5 class="mb-4">Face Recognition</h5>
+                        <p>Securely identify students using advanced face recognition technology.</p>
+                    </div>
+                    <div class="d-flex border-top">
+                        <small class="flex-fill text-center border-end py-2"><i class="fa fa-user-circle text-primary me-2"></i>Secure</small>
+                        <small class="flex-fill text-center border-end py-2"><i class="fa fa-lock text-primary me-2"></i>Authentication</small>
+                        <small class="flex-fill text-center py-2"><i class="fa fa-camera text-primary me-2"></i>Live Capture</small>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</div>
+
+    <!-- Courses End -->
+
+
+    <!-- Team Start -->
+ <div class="container-xxl py-5">
+    <div class="container">
+        <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+            <h6 class="section-title bg-white text-center text-primary px-3">Features</h6>
+            <h1 class="mb-5">Key Project Functionalities</h1>
+        </div>
+        <div class="row g-4">
+            
+            <!-- Student Management -->
+            <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="feature-item bg-light text-center p-4">
+                    <div class="icon mb-3">
+                        <i class="fa fa-users fa-3x text-primary"></i>
+                    </div>
+                    <h5 class="mb-2">Student Management</h5>
+                    <p>Efficiently add, update, and manage student records with ease.</p>
+                </div>
+            </div>
+
+            <!-- Attendance Tracking -->
+            <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                <div class="feature-item bg-light text-center p-4">
+                    <div class="icon mb-3">
+                        <i class="fa fa-calendar-check fa-3x text-primary"></i>
+                    </div>
+                    <h5 class="mb-2">Attendance Tracking</h5>
+                    <p>Mark attendance in real-time and view detailed history reports.</p>
+                </div>
+            </div>
+
+            <!-- Face Recognition -->
+            <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
+                <div class="feature-item bg-light text-center p-4">
+                    <div class="icon mb-3">
+                        <i class="fa fa-user-circle fa-3x text-primary"></i>
+                    </div>
+                    <h5 class="mb-2">Face Recognition</h5>
+                    <p>Securely identify students using advanced facial recognition technology.</p>
+                </div>
+            </div>
+
+            <!-- Reports & Analytics -->
+            <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.7s">
+                <div class="feature-item bg-light text-center p-4">
+                    <div class="icon mb-3">
+                        <i class="fa fa-chart-line fa-3x text-primary"></i>
+                    </div>
+                    <h5 class="mb-2">Reports & Analytics</h5>
+                    <p>Generate detailed attendance reports and analyze student trends.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+    <!-- Team End -->
+
+
+    <!-- Testimonial Start -->
+   <div class="container-xxl py-5 wow fadeInUp" data-wow-delay="0.1s">
+    <div class="container">
+        <div class="text-center">
+            <h6 class="section-title bg-white text-center text-primary px-3">Highlights</h6>
+            <h1 class="mb-5">Key Features of Our Project</h1>
+        </div>
+        <div class="owl-carousel testimonial-carousel position-relative">
+            <div class="testimonial-item text-center">
+                <div class="border rounded-circle p-3 mx-auto mb-3 bg-light" style="width: 80px; height: 80px; display:flex; align-items:center; justify-content:center;">
+                    <i class="fa fa-user-check fa-2x text-primary"></i>
+                </div>
+                <h5 class="mb-0">Real-time Attendance</h5>
+                <p>Automated system</p>
+                <div class="testimonial-text bg-light text-center p-4">
+                    <p class="mb-0">The system marks attendance in real time using face recognition, ensuring complete accuracy.</p>
+                </div>
+            </div>
+            <div class="testimonial-item text-center">
+                <div class="border rounded-circle p-3 mx-auto mb-3 bg-light" style="width: 80px; height: 80px; display:flex; align-items:center; justify-content:center;">
+                    <i class="fa fa-file-alt fa-2x text-primary"></i>
+                </div>
+                <h5 class="mb-0">Detailed Reports</h5>
+                <p>Data-driven insights</p>
+                <div class="testimonial-text bg-light text-center p-4">
+                    <p class="mb-0">Generate comprehensive attendance reports for better monitoring and analysis of student participation.</p>
+                </div>
+            </div>
+            <div class="testimonial-item text-center">
+                <div class="border rounded-circle p-3 mx-auto mb-3 bg-light" style="width: 80px; height: 80px; display:flex; align-items:center; justify-content:center;">
+                    <i class="fa fa-laptop fa-2x text-primary"></i>
+                </div>
+                <h5 class="mb-0">User-Friendly Interface</h5>
+                <p>Easy navigation</p>
+                <div class="testimonial-text bg-light text-center p-4">
+                    <p class="mb-0">A simple and intuitive interface that allows teachers and students to interact with the system effortlessly.</p>
+                </div>
+            </div>
+            <div class="testimonial-item text-center">
+                <div class="border rounded-circle p-3 mx-auto mb-3 bg-light" style="width: 80px; height: 80px; display:flex; align-items:center; justify-content:center;">
+                    <i class="fa fa-shield-alt fa-2x text-primary"></i>
+                </div>
+                <h5 class="mb-0">Secure & Reliable</h5>
+                <p>Safe system</p>
+                <div class="testimonial-text bg-light text-center p-4">
+                    <p class="mb-0">Data is securely stored and the system is designed to prevent unauthorized access or manipulation.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Testimonial End -->
+        
+
+    <!-- Footer Start -->
+    <div class="container-fluid bg-dark text-light footer pt-5 mt-5 wow fadeIn" data-wow-delay="0.1s">
+    <div class="container py-5">
+        <div class="row g-5">
+
+            <!-- Quick Links -->
+            <div class="col-lg-3 col-md-6">
+                <h4 class="text-white mb-3">Quick Links</h4>
+                <a class="btn btn-link" href="/">Home</a>
+                <a class="btn btn-link" href="/">About Project</a>
+                <a class="btn btn-link" href="/">Features</a>
+                <a class="btn btn-link" href="/">Documentation</a>
+                <a class="btn btn-link" href="/">Support</a>
+            </div>
+
+            <!-- Contact / Project Info -->
+            <div class="col-lg-3 col-md-6">
+                <h4 class="text-white mb-3">Project Info</h4>
+                <p class="mb-2"><i class="fa fa-info-circle me-3"></i>AI-Based Smart System</p>
+                <p class="mb-2"><i class="fa fa-check me-3"></i>Fully Automated</p>
+                <p class="mb-2"><i class="fa fa-cog me-3"></i>Secure & Optimized</p>
+                <div class="d-flex pt-2">
+                    <a class="btn btn-outline-light btn-social" href="/"><i class="fab fa-twitter"></i></a>
+                    <a class="btn btn-outline-light btn-social" href="/"><i class="fab fa-facebook-f"></i></a>
+                    <a class="btn btn-outline-light btn-social" href="/"><i class="fab fa-youtube"></i></a>
+                    <a class="btn btn-outline-light btn-social" href="/"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <!-- Gallery / Logos -->
+            <div class="col-lg-3 col-md-6">
+                <h4 class="text-white mb-3">Gallery</h4>
+                <div class="row g-2 pt-2">
+                    <div class="col-4">
+                        <img class="img-fluid bg-light p-1" src="/static/img/course-1.jpg" alt="">
+                    </div>
+                    <div class="col-4">
+                        <img class="img-fluid bg-light p-1" src="/static/img/course-2.jpg" alt="">
+                    </div>
+                    <div class="col-4">
+                        <img class="img-fluid bg-light p-1" src="/static/img/course-3.jpg" alt="">
+                    </div>
+                    <div class="col-4">
+                        <img class="img-fluid bg-light p-1" src="/static/img/course-3.jpg" alt="">
+                    </div>
+                    <div class="col-4">
+                        <img class="img-fluid bg-light p-1" src="/static/img/course-1.jpg" alt="">
+                    </div>
+                    <div class="col-4">
+                        <img class="img-fluid bg-light p-1" src="/static/img/course-2.jpg" alt="">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Newsletter -->
+            <div class="col-lg-3 col-md-6">
+                <h4 class="text-white mb-3">Newsletter</h4>
+                <p>Stay updated with the latest project improvements.</p>
+                <div class="position-relative mx-auto" style="max-width: 400px;">
+                    <input class="form-control border-0 w-100 py-3 ps-4 pe-5" type="text" placeholder="Your email">
+                    <button type="button" class="btn btn-primary py-2 position-absolute top-0 end-0 mt-2 me-2">Subscribe</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+    <!-- Footer End -->
+
+
+    <!-- Back to Top -->
+    <!-- <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a> -->
+
+     {% endif %}
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/lib/wow/wow.min.js"></script>
+    <script src="/static/lib/easing/easing.min.js"></script>
+    <script src="/static/lib/waypoints/waypoints.min.js"></script>
+    <script src="/static/lib/owlcarousel/owl.carousel.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="/static/js/main.js"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chatbot Widget</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css">
+
+  <!-- jQuery -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+  <style>
+    #chatbot-wrapper * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    /* ---------- Chat Circle ---------- */
+    #chat-circle {
+      position: fixed;
+      bottom: 40px;
+      right: 50px;
+      background: #06BBCC;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0px 3px 16px rgba(0, 123, 255, 0.6);
+      z-index: 2147483647 !important;
+      transition: transform 0.2s ease-in-out;
+    }
+
+    #chat-circle:hover {
+      transform: scale(1.1);
+    }
+
+    /* ---------- Chat Box ---------- */
+    .chat-box {
+      display: none;
+      position: fixed;
+      right: 30px;
+      bottom: 100px;
+      width: 350px;
+      max-height: 500px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0px 0px 15px rgba(0,0,0,0.3);
+      z-index: 2147483647 !important;
+      overflow: hidden;
+      flex-direction: column;
+    }
+
+    .chat-box-header {
+      background: #06BBCC;
+      color: #fff;
+      padding: 15px;
+      font-size: 18px;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chat-box-header i {
+      cursor: pointer;
+      font-size: 20px;
+    }
+
+    .chat-box-body {
+      padding: 10px;
+      height: 300px;
+      overflow-y: auto;
+      background: #f0f7ff;
+    }
+
+    .chat-input {
+      display: flex;
+      border-top: 1px solid #ddd;
+      align-items: center;
+      padding: 8px;
+    }
+
+    #chat-input {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #06BBCC;
+      outline: none;
+      border-radius: 5px;
+    }
+
+    .chat-submit, #voice-btn {
+      background: none;
+      border: none;
+      color: #06BBCC;
+      font-size: 20px;
+      cursor: pointer;
+      margin-left: 5px;
+    }
+
+    .chat-msg {
+      margin-bottom: 10px;
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .chat-msg.self {
+      flex-direction: row-reverse;
+    }
+
+    .msg-avatar img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+    }
+
+    .cm-msg-text {
+      max-width: 70%;
+      background: #e1f0ff;
+      padding: 10px;
+      border-radius: 10px;
+      margin: 0 10px;
+      color: #222;
+    }
+
+    .chat-msg.self .cm-msg-text {
+      background: #06BBCC;
+      color: #fff;
+    }
+
+    #recognizing-status {
+      display: none;
+      margin-left: 10px;
+      background: #06BBCC;
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 12px;
+    }
+
+    #voice-lang {
+      margin: 5px 10px;
+      padding: 5px;
+      border-radius: 5px;
+      border: 1px solid #06BBCC;
+      background: #fff;
+      color: #000;
+      font-size: 14px;
+      width: calc(100% - 20px);
+    }
+
+    /* ---------- Loader Animation ---------- */
+    .loading-msg {
+      display: flex;
+      align-items: center;
+    }
+
+    .loading-dots {
+      display: flex;
+      gap: 5px;
+      margin-left: 10px;
+    }
+
+    .loading-dots span {
+      width: 8px;
+      height: 8px;
+      background: #06BBCC;
+      border-radius: 50%;
+      animation: blink 1.4s infinite both;
+    }
+
+    .loading-dots span:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .loading-dots span:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes blink {
+      0%, 80%, 100% { opacity: 0; }
+      40% { opacity: 1; }
+    }
+  </style>
+</head>
+
+<body>
+{% if user.is_authenticated %}
+  <!-- Chat Circle -->
+  <div id="chat-circle">
+    <i class="material-icons">chat</i>
+  </div>
+
+  <!-- Chat Box -->
+  <div class="chat-box">
+    <div class="chat-box-header">
+      <span>Your ChatBot</span>
+      <i class="material-icons chat-box-toggle">close</i>
+    </div>
+
+    <div class="chat-box-body chat-logs"></div>
+
+    <select id="voice-lang"></select>
+    <div id="recognizing-status">Recognizing...</div>
+
+    <div class="chat-input">
+      <input type="text" id="chat-input" placeholder="Send a message...">
+      <button class="chat-submit" id="chat-submit"><i class="material-icons">send</i></button>
+      <button id="voice-btn" title="Start voice input"><i class="fas fa-microphone"></i></button>
+    </div>
+  </div>
+{% endif %}
+
+<script>
+  let INDEX = 0;
+  let loadedVoices = [];
+
+  $('#chat-circle').click(() => $('.chat-box').fadeIn());
+  $('.chat-box-toggle').click(() => $('.chat-box').fadeOut());
+
+  $('#chat-input').keypress(function(e) {
+    if (e.which === 13 && !e.shiftKey) {
+      $('#chat-submit').click();
+      return false;
+    }
+  });
+
+  $('#chat-submit').click(async function (e) {
+    e.preventDefault();
+    let userMsg = $('#chat-input').val();
+    if (userMsg.trim() === '') return;
+
+    const selectedLang = $('#voice-lang').val();
+    const targetLang = selectedLang.split('-')[0];
+    let translatedInput = userMsg;
+
+    generate_message(userMsg, 'self');
+
+    if (targetLang !== 'en') {
+      translatedInput = await translateText(userMsg, 'en');
+    }
+
+    // Show loading animation
+    showLoadingMessage();
+
+    $.ajax({
+      type: 'POST',
+      url: "{% url 'chatbot' %}",
+      data: {
+        question: translatedInput,
+        csrfmiddlewaretoken: '{{ csrf_token }}'
+      },
+      success: async function (response) {
+        hideLoadingMessage();
+        const originalReply = response.response;
+        let reply = originalReply;
+
+        if (targetLang !== 'en') {
+          reply = await translateText(originalReply, targetLang);
+        }
+
+        generate_message(reply, 'user');
+        speakText(reply, selectedLang);
+      },
+      error: function () {
+        hideLoadingMessage();
+        generate_message("Error: could not reach server.", 'user');
+      }
+    });
+
+    $('#chat-input').val('');
+  });
+
+  function generate_message(msg, type) {
+    INDEX++;
+    const str = `
+      <div class="chat-msg ${type}">
+        <div class="msg-avatar">
+          <img src="${type === 'self' ? 'https://png.pngtree.com/png-clipart/20240627/original/pngtree-3d-kid-robot-png-image_15424507.png' : 'https://png.pngtree.com/png-clipart/20240309/original/pngtree-3d-render-of-little-boy-with-backpack-png-image_14549856.png'}">
+        </div>
+        <div class="cm-msg-text">${msg}</div>
+      </div>`;
+    $('.chat-logs').append(str);
+    $('.chat-box-body').scrollTop($('.chat-box-body')[0].scrollHeight);
+  }
+
+  // ---------- Loading Message ----------
+  function showLoadingMessage() {
+    const loadingHTML = `
+      <div class="chat-msg user loading-msg" id="loading-msg">
+        <div class="msg-avatar">
+          <img src="https://png.pngtree.com/png-clipart/20240309/original/pngtree-3d-render-of-little-boy-with-backpack-png-image_14549856.png">
+        </div>
+        <div class="cm-msg-text">
+          <div class="loading-dots">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>`;
+    $('.chat-logs').append(loadingHTML);
+    $('.chat-box-body').scrollTop($('.chat-box-body')[0].scrollHeight);
+  }
+
+  function hideLoadingMessage() {
+    $('#loading-msg').remove();
+  }
+
+  // ---------- Voice Recognition ----------
+  const voiceBtn = document.getElementById('voice-btn');
+  const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+  recognition.lang = 'en-US';
+  recognition.interimResults = false;
+
+  voiceBtn.addEventListener('click', () => {
+    document.getElementById('recognizing-status').style.display = 'inline-block';
+    recognition.start();
+  });
+
+  recognition.onresult = (event) => {
+    const transcript = event.results[0][0].transcript;
+    $('#chat-input').val(transcript);
+    $('#chat-submit').click();
+    document.getElementById('recognizing-status').style.display = 'none';
+  };
+
+  recognition.onerror = () => {
+    document.getElementById('recognizing-status').style.display = 'none';
+  };
+  recognition.onend = () => {
+    document.getElementById('recognizing-status').style.display = 'none';
+  };
+
+  // ---------- Voice Speaking ----------
+  function speakText(text, lang) {
+    const voice = loadedVoices.find(v => v.lang === lang);
+    if (voice && lang.startsWith('en')) {
+      const sentences = text.match(/[^.!?]+[.!?]+|\s*$/g).filter(s => s.trim().length > 0);
+      let i = 0;
+      function speakNext() {
+        if (i >= sentences.length) return;
+        const utter = new SpeechSynthesisUtterance(sentences[i]);
+        utter.lang = lang;
+        utter.voice = voice;
+        utter.onend = () => { i++; setTimeout(speakNext, 200); };
+        speechSynthesis.speak(utter);
+      }
+      speechSynthesis.cancel();
+      speakNext();
+    } else {
+      const chunks = text.match(/.{1,200}(\s|$)/g);
+      let i = 0;
+      function playNext() {
+        if (i >= chunks.length) return;
+        const audioURL = `https://translate.google.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(chunks[i])}&tl=${lang}&client=tw-ob`;
+        const audio = new Audio(audioURL);
+        audio.onended = () => { i++; setTimeout(playNext, 300); };
+        audio.onerror = () => console.error("Audio playback failed");
+        audio.play();
+      }
+      playNext();
+    }
+  }
+
+  // ---------- Translate Function ----------
+  function translateText(text, targetLang) {
+    return fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${targetLang}&dt=t&q=${encodeURIComponent(text)}`)
+      .then(res => res.json())
+      .then(data => data[0].map(d => d[0]).join(' '))
+      .catch(() => text);
+  }
+
+  // ---------- Populate Voices ----------
+  function populateVoices() {
+    loadedVoices = speechSynthesis.getVoices();
+    const select = document.getElementById('voice-lang');
+    select.innerHTML = '';
+
+    const fallbackLanguages = [
+      { lang: 'hi-IN', name: 'Hindi' },
+      { lang: 'ta-IN', name: 'Tamil' },
+      { lang: 'te-IN', name: 'Telugu' },
+      { lang: 'kn-IN', name: 'Kannada' },
+      { lang: 'ml-IN', name: 'Malayalam' },
+      { lang: 'bn-IN', name: 'Bengali' },
+      { lang: 'gu-IN', name: 'Gujarati' },
+      { lang: 'pa-IN', name: 'Punjabi' },
+      { lang: 'mr-IN', name: 'Marathi' },
+      { lang: 'ur-IN', name: 'Urdu' }
+    ];
+
+    loadedVoices.forEach(v => {
+      const opt = document.createElement('option');
+      opt.value = v.lang;
+      opt.textContent = `${v.name} (${v.lang})`;
+      select.appendChild(opt);
+    });
+
+    fallbackLanguages.forEach(fb => {
+      if (!loadedVoices.find(v => v.lang === fb.lang)) {
+        const opt = document.createElement('option');
+        opt.value = fb.lang;
+        opt.textContent = `${fb.name} (${fb.lang})`;
+        select.appendChild(opt);
+      }
+    });
+
+    const defaultVoice = loadedVoices.find(v => v.lang === 'en-US');
+    select.value = defaultVoice ? defaultVoice.lang : 'en-US';
+  }
+
+  if (typeof speechSynthesis !== 'undefined' && speechSynthesis.onvoiceschanged !== undefined) {
+    speechSynthesis.onvoiceschanged = populateVoices;
+  }
+</script>
+</body>
+</html>
+

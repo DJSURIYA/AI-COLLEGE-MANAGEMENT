@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>OD Requests Management</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    :root {
+        --primary-color: #6f42c1;
+        --secondary-color: #8a4fff;
+        --success-color: #28a745;
+        --danger-color: #dc3545;
+        --warning-color: #ffc107;
+        --light-bg: #f8f9fa;
+        --card-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+    
+    body {
+        background-color: var(--light-bg);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        padding-top: 20px;
+    }
+    
+    .header-section {
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        color: white;
+        padding: 1.5rem;
+        border-radius: 12px;
+        margin-bottom: 2rem;
+        box-shadow: var(--card-shadow);
+    }
+    
+    .card {
+        border: none;
+        border-radius: 12px;
+        box-shadow: var(--card-shadow);
+        transition: transform 0.3s, box-shadow 0.3s;
+        margin-bottom: 1.5rem;
+    }
+    
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+    
+    .card-header {
+        background-color: white;
+        border-bottom: 1px solid rgba(0,0,0,0.05);
+        font-weight: 600;
+        padding: 1rem 1.5rem;
+        border-radius: 12px 12px 0 0 !important;
+    }
+    
+    .status-badge {
+        padding: 0.5rem 0.8rem;
+        border-radius: 50px;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+    
+    .table-responsive {
+        border-radius: 0 0 12px 12px;
+        overflow: hidden;
+    }
+    
+    .table thead th {
+        background-color: var(--primary-color);
+        color: white;
+        border: none;
+        padding: 1rem;
+        font-weight: 500;
+    }
+    
+    .table tbody td {
+        padding: 1rem;
+        vertical-align: middle;
+        border-color: rgba(0,0,0,0.05);
+    }
+    
+    .table tbody tr {
+        transition: background-color 0.2s;
+    }
+    
+    .table tbody tr:hover {
+        background-color: rgba(111, 66, 193, 0.05);
+    }
+    
+    .action-buttons {
+        display: flex;
+        gap: 8px;
+    }
+    
+    .btn-action {
+        padding: 0.4rem 0.8rem;
+        border-radius: 6px;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        transition: all 0.2s;
+        border: none;
+    }
+    
+    .btn-approve {
+        background-color: rgba(40, 167, 69, 0.1);
+        color: var(--success-color);
+    }
+    
+    .btn-approve:hover {
+        background-color: var(--success-color);
+        color: white;
+        transform: translateY(-2px);
+    }
+    
+    .btn-reject {
+        background-color: rgba(220, 53, 69, 0.1);
+        color: var(--danger-color);
+    }
+    
+    .btn-reject:hover {
+        background-color: var(--danger-color);
+        color: white;
+        transform: translateY(-2px);
+    }
+    
+    .empty-state {
+        text-align: center;
+        padding: 3rem;
+        color: #6c757d;
+    }
+    
+    .empty-state i {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+        opacity: 0.5;
+    }
+    
+    .filter-section {
+        background-color: white;
+        padding: 1.5rem;
+        border-radius: 12px;
+        box-shadow: var(--card-shadow);
+        margin-bottom: 1.5rem;
+    }
+    
+    .stats-card {
+        text-align: center;
+        padding: 1.5rem;
+        border-radius: 12px;
+        background: white;
+        box-shadow: var(--card-shadow);
+    }
+    
+    .stats-value {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+    
+    .stats-label {
+        font-size: 0.9rem;
+        color: #6c757d;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    
+    .pending-card { border-left: 4px solid var(--warning-color); }
+    .approved-card { border-left: 4px solid var(--success-color); }
+    .rejected-card { border-left: 4px solid var(--danger-color); }
+    
+    .reason-text {
+        max-width: 250px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    
+    @media (max-width: 768px) {
+        .action-buttons {
+            flex-direction: column;
+        }
+        
+        .table thead {
+            display: none;
+        }
+        
+        .table tbody tr {
+            display: block;
+            margin-bottom: 1rem;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+        }
+        
+        .table tbody td {
+            display: block;
+            text-align: right;
+            border: none;
+            position: relative;
+            padding-left: 50%;
+        }
+        
+        .table tbody td:before {
+            content: attr(data-label);
+            position: absolute;
+            left: 1rem;
+            width: calc(50% - 1rem);
+            padding-right: 10px;
+            font-weight: 600;
+            text-align: left;
+        }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <!-- Header Section -->
+    <div class="header-section">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1><i class="fas fa-clipboard-list me-2"></i>OD Requests Management</h1>
+                <p class="mb-0">Review and manage On-Duty requests from students</p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <div class="btn-group">
+                
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="stats-card pending-card">
+                <div class="stats-value text-warning">{{ pending_count }}</div>
+                <div class="stats-label">Pending Requests</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stats-card approved-card">
+                <div class="stats-value text-success">{{ approved_count }}</div>
+                <div class="stats-label">Approved</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stats-card rejected-card">
+                <div class="stats-value text-danger">{{ rejected_count }}</div>
+                <div class="stats-label">Rejected</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filter Section -->
+    <form method="GET">
+<div class="row">
+
+    <div class="col-md-3 mb-2">
+        <label class="form-label">Status</label>
+        <select name="status" class="form-select">
+            <option value="All">All Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="Approved">Approved</option>
+            <option value="Rejected">Rejected</option>
+        </select>
+    </div>
+
+    <div class="col-md-3 mb-2">
+        <label class="form-label">Date Range</label>
+        <input type="date" name="date" class="form-control">
+    </div>
+
+    <div class="col-md-3 mb-2">
+        <label class="form-label">Student</label>
+        <input type="text" name="student" class="form-control" placeholder="Search student...">
+    </div>
+
+    <div class="col-md-3 mb-2 d-flex align-items-end">
+        <button class="btn btn-primary w-100"><i class="fas fa-search me-1"></i> Apply Filters</button>
+    </div>
+
+</div>
+</form>
+
+    <!-- OD Requests Table -->
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <span><i class="fas fa-list me-2"></i>All OD Requests</span>
+            <span class="badge bg-primary">{{ requests|length }} requests</span>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Student</th>
+                        <th>Date</th>
+                        <th>Period</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                        <th>Applied On</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for od in requests %}
+                    <tr>
+                        <td data-label="Student">
+                            <div class="d-flex align-items-center">
+                                <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-2" style="width: 36px; height: 36px;">
+                                    {{ od.student.name|first|upper }}
+                                </div>
+                                <div>
+                                    <div class="fw-bold">{{ od.student.name }}</div>
+                                    <small class="text-muted">{{ od.student.id }}</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td data-label="Date">{{ od.date }}</td>
+                        <td data-label="Period">
+                            <span class="badge bg-secondary">Period {{ od.period }}</span>
+                        </td>
+                        <td data-label="Reason">
+                            <div class="reason-text" title="{{ od.reason }}">
+                                {{ od.reason }}
+                            </div>
+                        </td>
+                        <td data-label="Status">
+                            {% if od.status == "Approved" %}
+                                <span class="status-badge bg-success bg-opacity-10 text-success">
+                                    <i class="fas fa-check-circle"></i> Approved
+                                </span>
+                            {% elif od.status == "Rejected" %}
+                                <span class="status-badge bg-danger bg-opacity-10 text-danger">
+                                    <i class="fas fa-times-circle"></i> Rejected
+                                </span>
+                            {% else %}
+                                <span class="status-badge bg-warning bg-opacity-10 text-dark">
+                                    <i class="fas fa-clock"></i> Pending
+                                </span>
+                            {% endif %}
+                        </td>
+                        <td data-label="Applied On">{{ od.applied_on }}</td>
+                        <td data-label="Action">
+                            {% if od.status == "Pending" %}
+                            <form method="post" class="d-inline">
+                                {% csrf_token %}
+                                <input type="hidden" name="req_id" value="{{ od.id }}">
+                                <div class="action-buttons">
+                                    <button type="submit" name="action" value="Approved" class="btn-action btn-approve">
+                                        <i class="fas fa-check"></i> Approve
+                                    </button>
+                                    <button type="submit" name="action" value="Rejected" class="btn-action btn-reject">
+                                        <i class="fas fa-times"></i> Reject
+                                    </button>
+                                </div>
+                            </form>
+                            {% else %}
+                                <span class="text-muted fst-italic">Processed</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="7">
+                            <div class="empty-state">
+                                <i class="fas fa-inbox"></i>
+                                <h4>No OD requests yet</h4>
+                                <p>When students apply for OD, they will appear here.</p>
+                            </div>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <!-- Pagination -->
+    <div class="d-flex justify-content-between align-items-center mt-3">
+        <div class="text-muted">
+            Showing {{ requests|length }} of {{ total_requests }} requests
+        </div>
+        <nav>
+            <ul class="pagination">
+                <li class="page-item disabled"><a class="page-link" href="#">Previous</a></li>
+                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                <li class="page-item"><a class="page-link" href="#">Next</a></li>
+            </ul>
+        </nav>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add animation to table rows
+        const tableRows = document.querySelectorAll('tbody tr');
+        tableRows.forEach((row, index) => {
+            row.style.animationDelay = `${index * 0.05}s`;
+            row.classList.add('animate__animated', 'animate__fadeIn');
+        });
+        
+        // Add confirmation for reject actions
+        const rejectButtons = document.querySelectorAll('button[value="Rejected"]');
+        rejectButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                if (!confirm('Are you sure you want to reject this OD request?')) {
+                    e.preventDefault();
+                }
+            });
+        });
+        
+        // Make table rows clickable (for potential detail view)
+        tableRows.forEach(row => {
+            row.addEventListener('click', function(e) {
+                // Check if the click was on a button or form element
+                if (!e.target.closest('button') && !e.target.closest('form')) {
+                    // You could implement a detail view modal here
+                    console.log('Row clicked - could show details for this request');
+                }
+            });
+        });
+    });
+</script>
+</body>
+</html>

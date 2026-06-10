@@ -1,0 +1,712 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event List</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #6c63ff;
+            --secondary-color: #f8f9fa;
+            --accent-color: #ff6584;
+            --success-color: #4caf50;
+            --warning-color: #ff9800;
+            --text-color: #333;
+            --light-text: #777;
+        }
+        
+        body {
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+        
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .container {
+            max-width: 1200px;
+        }
+        
+        .page-header {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+        }
+        
+        .event-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: all 0.4s ease;
+            border-left: 5px solid var(--primary-color);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .event-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary-color), var(--accent-color));
+        }
+        
+        .event-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .event-card.upcoming {
+            border-left-color: var(--success-color);
+        }
+        
+        .event-card.upcoming::before {
+            background: linear-gradient(to bottom, var(--success-color), #81c784);
+        }
+        
+        .event-card.past {
+            border-left-color: var(--warning-color);
+        }
+        
+        .event-card.past::before {
+            background: linear-gradient(to bottom, var(--warning-color), #ffb74d);
+        }
+        
+        .event-title {
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            position: relative;
+        }
+        
+        .event-date {
+            background: linear-gradient(135deg, rgba(108, 99, 255, 0.1), rgba(255, 101, 132, 0.1));
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-weight: 600;
+            color: var(--primary-color);
+            display: inline-block;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .event-description {
+            color: var(--light-text);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), #8a84ff);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(135deg, #5a52e0, #6c63ff);
+            transition: all 0.5s;
+            z-index: -1;
+        }
+        
+        .btn-primary:hover::before {
+            width: 100%;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(108, 99, 255, 0.3);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #ff6584, #ff8fa3);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn-danger::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(135deg, #e05573, #ff6584);
+            transition: all 0.5s;
+            z-index: -1;
+        }
+        
+        .btn-danger:hover::before {
+            width: 100%;
+        }
+        
+        .btn-danger:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 101, 132, 0.3);
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .empty-icon {
+            font-size: 5rem;
+            color: #ddd;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .header-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-right: 20px;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .search-box {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .stats-card {
+            background: linear-gradient(135deg, rgba(108, 99, 255, 0.1), rgba(255, 101, 132, 0.1));
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            padding: 25px;
+            text-align: center;
+            margin-bottom: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .stats-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stats-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        
+        .stats-label {
+            color: var(--light-text);
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        
+        .event-meta {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .event-meta i {
+            color: var(--primary-color);
+            margin-right: 10px;
+            width: 20px;
+        }
+        
+        .filter-options {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+            font-weight: 500;
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background: linear-gradient(135deg, var(--primary-color), #8a84ff);
+            color: white;
+            border-color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(108, 99, 255, 0.3);
+        }
+        
+        .event-badge {
+            font-size: 0.8rem;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        
+        .badge-upcoming {
+            background: linear-gradient(135deg, var(--success-color), #81c784);
+            color: white;
+        }
+        
+        .badge-past {
+            background: linear-gradient(135deg, var(--warning-color), #ffb74d);
+            color: white;
+        }
+        
+        .time-until {
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+        
+        .time-upcoming {
+            background: rgba(76, 175, 80, 0.1);
+            color: var(--success-color);
+        }
+        
+        .time-past {
+            background: rgba(255, 152, 0, 0.1);
+            color: var(--warning-color);
+        }
+        
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+            z-index: -1;
+        }
+        
+        .floating-element {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+            100% { transform: translateY(0) rotate(360deg); }
+        }
+        
+        .page-title {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .page-subtitle {
+            font-size: 1.3rem;
+            color: var(--light-text);
+            margin-bottom: 0;
+        }
+        
+        .create-event-btn {
+            background: linear-gradient(135deg, var(--primary-color), #8a84ff);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s;
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 10px 20px rgba(108, 99, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .create-event-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(135deg, #5a52e0, #6c63ff);
+            transition: all 0.5s;
+            z-index: -1;
+        }
+        
+        .create-event-btn:hover::before {
+            width: 100%;
+        }
+        
+        .create-event-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(108, 99, 255, 0.4);
+            color: white;
+        }
+        
+        .event-image {
+            width: 100%;
+            height: 120px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            font-weight: 700;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .event-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+        
+        @media (max-width: 768px) {
+            .filter-options {
+                justify-content: center;
+            }
+            
+            .page-title {
+                font-size: 2.2rem;
+            }
+            
+            .header-icon {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating background elements -->
+    <div class="floating-elements">
+        <div class="floating-element" style="width: 100px; height: 100px; top: 10%; left: 5%; animation-delay: 0s;"></div>
+        <div class="floating-element" style="width: 150px; height: 150px; top: 70%; left: 80%; animation-delay: 2s;"></div>
+        <div class="floating-element" style="width: 80px; height: 80px; top: 40%; left: 90%; animation-delay: 4s;"></div>
+        <div class="floating-element" style="width: 120px; height: 120px; top: 80%; left: 10%; animation-delay: 6s;"></div>
+        <div class="floating-element" style="width: 60px; height: 60px; top: 20%; left: 70%; animation-delay: 8s;"></div>
+    </div>
+
+    <div class="container py-5">
+        <!-- Page Header -->
+        <div class="page-header animate__animated animate__fadeInDown">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-calendar-alt header-icon"></i>
+                        <div>
+                            <h1 class="page-title mb-1">All Events</h1>
+                            <p class="page-subtitle">Discover and explore all upcoming events</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                    <div class="stats-card d-inline-block animate__animated animate__pulse animate__delay-1s">
+                        <div class="stats-number">{{ events|length }}</div>
+                        <div class="stats-label">Total Events</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Search and Filters -->
+        <div class="search-box animate__animated animate__fadeIn animate__delay-1s">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-0"><i class="fas fa-search text-muted"></i></span>
+                        <input type="text" class="form-control border-0" placeholder="Search events..." id="searchInput">
+                    </div>
+                </div>
+                <div class="col-md-6 mt-3 mt-md-0">
+                    <div class="filter-options">
+                        <button class="filter-btn active" data-filter="all">All Events</button>
+                        <button class="filter-btn" data-filter="upcoming">Upcoming</button>
+                        <button class="filter-btn" data-filter="past">Past Events</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Events List -->
+        <div id="eventsContainer">
+            {% for event in events %}
+            <div class="event-card animate__animated animate__fadeInUp" data-date="{{ event.event_datetime|date:'c' }}">
+                <div class="row align-items-center">
+                    <div class="col-lg-2">
+                        <div class="event-image">
+                            <span class="event-initials">{{ event.title|slice:":2"|upper }}</span>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <h3 class="event-title">{{ event.title }}</h3>
+                        
+                        <div class="event-meta">
+                            <i class="fas fa-calendar-day"></i>
+                            <span class="event-date">{{ event.event_datetime|date:"d M Y — h:i A" }}</span>
+                        </div>
+                        
+                        <p class="event-description">{{ event.description }}</p>
+                        
+                        <div class="event-actions">
+                            <a href="{% url 'event-detail' event.id %}" class="btn btn-primary">
+                                <i class="fas fa-eye me-2"></i>View Details
+                            </a>
+                            <a href="{% url 'event-delete' event.id %}" 
+                               class="btn btn-danger ms-2"
+                               onclick="return confirm('Are you sure you want to delete this event?');">
+                                <i class="fas fa-trash-alt me-1"></i> Delete
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+                        <div class="d-flex flex-column align-items-lg-end">
+                            <div class="mb-2">
+                                {% now "Y-m-d H:i:s" as current_time %}
+                                {% if event.event_datetime|date:"Y-m-d H:i:s" > current_time %}
+                                    <span class="event-badge badge-upcoming">
+                                        <i class="fas fa-clock me-1"></i> Upcoming
+                                    </span>
+                                {% else %}
+                                    <span class="event-badge badge-past">
+                                        <i class="fas fa-history me-1"></i> Past Event
+                                    </span>
+                                {% endif %}
+                            </div>
+                            <div>
+                                <span class="time-until {% if event.event_datetime|date:'Y-m-d H:i:s' > current_time %}time-upcoming{% else %}time-past{% endif %}" 
+                                      data-event-date="{{ event.event_datetime|date:'c' }}">
+                                    {% if event.event_datetime|date:"Y-m-d H:i:s" > current_time %}
+                                        <i class="fas fa-hourglass-start me-1"></i>
+                                    {% else %}
+                                        <i class="fas fa-flag-checkered me-1"></i>
+                                    {% endif %}
+                                    <span class="time-text"></span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="empty-state animate__animated animate__fadeIn">
+                <i class="fas fa-calendar-times empty-icon"></i>
+                <h3 class="text-muted">No events created yet</h3>
+                <p class="text-muted">Get started by creating your first event!</p>
+                <a href="{% url 'create-event' %}" class="create-event-btn mt-3">
+                    <i class="fas fa-plus-circle me-2"></i>Create Event
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const eventCards = document.querySelectorAll('.event-card');
+            
+            eventCards.forEach(card => {
+                const title = card.querySelector('.event-title').textContent.toLowerCase();
+                const description = card.querySelector('.event-description').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || description.includes(searchTerm)) {
+                    card.style.display = 'block';
+                    card.classList.add('animate__animated', 'animate__fadeIn');
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+        
+        // Filter functionality
+        document.querySelectorAll('.filter-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // Update active state
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                const filter = this.getAttribute('data-filter');
+                const eventCards = document.querySelectorAll('.event-card');
+                const now = new Date();
+                
+                eventCards.forEach(card => {
+                    const eventDate = new Date(card.getAttribute('data-date'));
+                    
+                    if (filter === 'all') {
+                        card.style.display = 'block';
+                        card.classList.add('animate__animated', 'animate__fadeIn');
+                    } else if (filter === 'upcoming') {
+                        card.style.display = eventDate >= now ? 'block' : 'none';
+                        if (eventDate >= now) {
+                            card.classList.add('animate__animated', 'animate__fadeIn');
+                        }
+                    } else if (filter === 'past') {
+                        card.style.display = eventDate < now ? 'block' : 'none';
+                        if (eventDate < now) {
+                            card.classList.add('animate__animated', 'animate__fadeIn');
+                        }
+                    }
+                });
+            });
+        });
+        
+        // Calculate time until event
+        function updateTimeUntil() {
+            document.querySelectorAll('.time-until').forEach(element => {
+                const eventDate = new Date(element.getAttribute('data-event-date'));
+                const now = new Date();
+                const diff = eventDate - now;
+                
+                const timeText = element.querySelector('.time-text');
+                
+                if (diff < 0) {
+                    const daysAgo = Math.floor(Math.abs(diff) / (1000 * 60 * 60 * 24));
+                    if (daysAgo > 0) {
+                        timeText.textContent = `${daysAgo} day${daysAgo > 1 ? 's' : ''} ago`;
+                    } else {
+                        const hoursAgo = Math.floor(Math.abs(diff) / (1000 * 60 * 60));
+                        if (hoursAgo > 0) {
+                            timeText.textContent = `${hoursAgo} hour${hoursAgo > 1 ? 's' : ''} ago`;
+                        } else {
+                            timeText.textContent = 'Just passed';
+                        }
+                    }
+                } else {
+                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    
+                    if (days > 0) {
+                        timeText.textContent = `In ${days} day${days > 1 ? 's' : ''}`;
+                    } else if (hours > 0) {
+                        timeText.textContent = `In ${hours} hour${hours > 1 ? 's' : ''}`;
+                    } else {
+                        timeText.textContent = 'Today';
+                    }
+                }
+            });
+        }
+        
+        // Initialize time until and update every minute
+        updateTimeUntil();
+        setInterval(updateTimeUntil, 60000);
+        
+        // Add staggered animation to event cards
+        document.addEventListener('DOMContentLoaded', function() {
+            const eventCards = document.querySelectorAll('.event-card');
+            eventCards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+        
+        // Add visual feedback for event status
+        document.addEventListener('DOMContentLoaded', function() {
+            const eventCards = document.querySelectorAll('.event-card');
+            const now = new Date();
+            
+            eventCards.forEach(card => {
+                const eventDate = new Date(card.getAttribute('data-date'));
+                
+                if (eventDate < now) {
+                    card.classList.add('past');
+                } else {
+                    card.classList.add('upcoming');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

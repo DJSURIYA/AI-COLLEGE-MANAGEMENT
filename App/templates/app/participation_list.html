@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Participants for {{ event.title }}</h2>
+
+{% if participants %}
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Student Name</th>
+            <th>Timestamp Joined</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in participants %}
+        <tr>
+            <td>{{ p.student.name }}</td>
+            <td>{{ p.timestamp }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No students have joined this event yet.</p>
+{% endif %}
+
+{% endblock %}

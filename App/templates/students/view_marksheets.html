@@ -1,0 +1,83 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Marksheet</title>
+
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            background: #eef3ff;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 60%;
+            margin: 60px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #1e3a8a;
+            font-size: 30px;
+        }
+        .card {
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 15px;
+            background: #f8f9ff;
+            border: 1px solid #d2d7f7;
+        }
+        a.download-btn {
+            display: block;
+            background: #2563eb;
+            padding: 12px;
+            color: white;
+            text-align: center;
+            margin-top: 10px;
+            border-radius: 12px;
+            text-decoration: none;
+        }
+        a.download-btn:hover {
+            background: #174bb5;
+        }
+        .empty {
+            background: #fde7e7;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 600;
+            color: #b91c1c;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <h2>Your Marksheet</h2>
+
+        {% if marksheets %}
+            {% for m in marksheets %}
+            <div class="card">
+                <h3>Exam Type: {{ m.exam_type }}</h3>
+                <p>Date Uploaded: {{ m.uploaded_at }}</p>
+
+                <a class="download-btn" href="{{ m.document.url }}" download>Download Marksheet</a>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty">
+                No marksheets uploaded yet.
+            </div>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard - Smart Academic Portal</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+<style>
+    :root {
+        --primary-purple: #8a4fff;
+        --light-purple: #e6d9ff;
+        --dark-purple: #6a3bc2;
+        --light-bg: #f5f7fb;
+        --sidebar-width: 280px;
+        --success: #2ecc71;
+        --danger: #e74c3c;
+        --warning: #f39c12;
+        --info: #3498db;
+        --gradient-primary: linear-gradient(135deg, #8a4fff, #6a3bc2);
+        --gradient-success: linear-gradient(135deg, #2ecc71, #27ae60);
+        --gradient-danger: linear-gradient(135deg, #e74c3c, #c0392b);
+        --gradient-warning: linear-gradient(135deg, #f39c12, #e67e22);
+        --gradient-info: linear-gradient(135deg, #3498db, #2980b9);
+        --shadow-light: 0 4px 20px rgba(0,0,0,0.08);
+        --shadow-medium: 0 8px 30px rgba(0,0,0,0.12);
+        --shadow-strong: 0 15px 40px rgba(0,0,0,0.15);
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background: linear-gradient(135deg, #f5f7fb 0%, #e6d9ff 100%);
+        font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        min-height: 100vh;
+        color: #333;
+        overflow-x: hidden;
+    }
+
+    .dashboard-container {
+        display: flex;
+        min-height: 100vh;
+    }
+
+    /* SIDEBAR STYLING */
+    .sidebar {
+        width: var(--sidebar-width);
+        background: var(--gradient-primary);
+        color: white;
+        position: fixed;
+        height: 100vh;
+        overflow-y: auto;
+        box-shadow: var(--shadow-medium);
+        z-index: 100;
+        transition: all 0.3s ease;
+    }
+
+    .sidebar-header {
+        padding: 1.8rem 1.5rem;
+        border-bottom: 1px solid rgba(255,255,255,0.15);
+        text-align: center;
+        background: rgba(0,0,0,0.1);
+    }
+
+    .sidebar-header h3 {
+        font-weight: 700;
+        margin: 0;
+        font-size: 1.5rem;
+        letter-spacing: 0.5px;
+    }
+
+    .sidebar-header p {
+        opacity: 0.8;
+        font-size: 0.85rem;
+        margin: 0.3rem 0 0 0;
+    }
+
+    .sidebar-menu ul {
+        list-style: none;
+        padding: 1.5rem 0;
+    }
+
+    .sidebar-menu a {
+        display: flex;
+        align-items: center;
+        padding: 1rem 1.8rem;
+        color: white;
+        text-decoration: none;
+        transition: all 0.3s;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .sidebar-menu a:before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: rgba(255,255,255,0.1);
+        transition: all 0.4s;
+    }
+
+    .sidebar-menu a:hover:before,
+    .sidebar-menu .active:before {
+        left: 0;
+    }
+
+    .sidebar-menu a:hover,
+    .sidebar-menu .active {
+        background-color: rgba(255,255,255,0.15);
+        border-left: 4px solid white;
+    }
+
+    .sidebar-menu i {
+        margin-right: 12px;
+        width: 20px;
+        text-align: center;
+        font-size: 1.1rem;
+    }
+
+    .sidebar-menu span {
+        font-weight: 500;
+        z-index: 1;
+    }
+
+    .sidebar-footer {
+        padding: 1.5rem;
+        border-top: 1px solid rgba(255,255,255,0.15);
+        text-align: center;
+        margin-top: auto;
+    }
+
+    /* MAIN CONTENT STYLING */
+    .main-content {
+        flex: 1;
+        margin-left: var(--sidebar-width);
+        padding: 2rem;
+        transition: all 0.3s;
+    }
+
+    /* HEADER STYLING */
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2.5rem;
+        background: white;
+        padding: 1.8rem 2rem;
+        border-radius: 18px;
+        box-shadow: var(--shadow-light);
+        position: relative;
+        overflow: hidden;
+        animation: slideInDown 0.8s ease-out;
+    }
+
+    .header:before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 8px;
+        height: 100%;
+        background: var(--gradient-primary);
+    }
+
+    .header h1 {
+        color: var(--dark-purple);
+        font-weight: 700;
+        margin: 0;
+        font-size: 1.8rem;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .user-info {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .user-avatar {
+        width: 55px;
+        height: 55px;
+        border-radius: 50%;
+        background: var(--gradient-primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+        font-size: 1.3rem;
+        box-shadow: var(--shadow-light);
+        border: 3px solid white;
+        transition: all 0.3s;
+    }
+
+    .user-avatar:hover {
+        transform: scale(1.1);
+        box-shadow: 0 0 0 5px rgba(138, 79, 255, 0.2);
+    }
+
+    .user-details {
+        text-align: right;
+    }
+
+    .user-details .student-id {
+        font-weight: 600;
+        color: var(--dark-purple);
+        font-size: 1.1rem;
+    }
+
+    .user-details .date {
+        font-size: 0.9rem;
+        color: #666;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        justify-content: flex-end;
+    }
+
+    /* STAT CARDS STYLING */
+    .stats-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2.5rem;
+    }
+
+    .stat-card {
+        background: white;
+        padding: 1.8rem;
+        border-radius: 18px;
+        box-shadow: var(--shadow-light);
+        text-align: center;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+        animation: fadeInUp 0.8s ease-out;
+    }
+
+    .stat-card:nth-child(1) { animation-delay: 0.1s; }
+    .stat-card:nth-child(2) { animation-delay: 0.2s; }
+    .stat-card:nth-child(3) { animation-delay: 0.3s; }
+    .stat-card:nth-child(4) { animation-delay: 0.4s; }
+    .stat-card:nth-child(5) { animation-delay: 0.5s; }
+
+    .stat-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-strong);
+    }
+
+    .stat-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+    }
+
+    .stat-card.present::before { background: var(--gradient-success); }
+    .stat-card.absent::before { background: var(--gradient-danger); }
+    .stat-card.today::before { background: var(--gradient-info); }
+    .stat-card.marksheets::before { background: var(--gradient-warning); }
+    .stat-card.events::before { background: var(--gradient-primary); }
+
+    .stat-icon {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        display: inline-block;
+        padding: 15px;
+        border-radius: 14px;
+        background: rgba(138, 79, 255, 0.1);
+        transition: all 0.3s;
+    }
+
+    .stat-card:hover .stat-icon {
+        transform: scale(1.1) rotate(5deg);
+    }
+
+    .stat-card.present .stat-icon { 
+        color: var(--success); 
+        background: rgba(46, 204, 113, 0.1);
+    }
+    .stat-card.absent .stat-icon { 
+        color: var(--danger); 
+        background: rgba(231, 76, 60, 0.1);
+    }
+    .stat-card.today .stat-icon { 
+        color: var(--info); 
+        background: rgba(52, 152, 219, 0.1);
+    }
+    .stat-card.marksheets .stat-icon { 
+        color: var(--warning); 
+        background: rgba(243, 156, 18, 0.1);
+    }
+    .stat-card.events .stat-icon { 
+        color: var(--primary-purple); 
+        background: rgba(138, 79, 255, 0.1);
+    }
+
+    .stat-value {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin: 0.5rem 0;
+        background: var(--gradient-primary);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        transition: all 0.3s;
+    }
+
+    .stat-card:hover .stat-value {
+        transform: scale(1.05);
+    }
+
+    .stat-card.present .stat-value {
+        background: var(--gradient-success);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    .stat-card.absent .stat-value {
+        background: var(--gradient-danger);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    .stat-card.today .stat-value {
+        background: var(--gradient-info);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    .stat-card.marksheets .stat-value {
+        background: var(--gradient-warning);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    .stat-card.events .stat-value {
+        background: var(--gradient-primary);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .stat-card .stat-label {
+        font-weight: 500;
+        color: #666;
+        font-size: 1rem;
+    }
+
+    .progress {
+        height: 10px;
+        margin-top: 15px;
+        border-radius: 10px;
+        background: #f0f0f0;
+        overflow: hidden;
+    }
+
+    .progress-bar {
+        border-radius: 10px;
+        transition: width 1.5s ease-in-out;
+    }
+
+    .attendance-percentage {
+        font-size: 1.5rem;
+        font-weight: bold;
+        margin-top: 10px;
+        transition: all 0.3s;
+    }
+
+    /* TABLE CONTAINER STYLING */
+    .table-container {
+        background: white;
+        padding: 2rem;
+        border-radius: 18px;
+        box-shadow: var(--shadow-light);
+        margin-bottom: 2rem;
+        transition: all 0.3s;
+        position: relative;
+        overflow: hidden;
+        animation: fadeIn 0.8s ease-out;
+    }
+
+    .table-container:nth-child(1) { animation-delay: 0.5s; }
+    .table-container:nth-child(2) { animation-delay: 0.6s; }
+    .table-container:nth-child(3) { animation-delay: 0.7s; }
+    .table-container:nth-child(4) { animation-delay: 0.8s; }
+
+    .table-container:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-medium);
+    }
+
+    .table-container::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 8px;
+        height: 100%;
+        background: var(--gradient-primary);
+    }
+
+    .section-title {
+        color: var(--dark-purple);
+        border-bottom: 2px solid var(--light-purple);
+        padding-bottom: 0.8rem;
+        margin-bottom: 1.8rem;
+        display: flex;
+        align-items: center;
+        font-weight: 600;
+        font-size: 1.4rem;
+    }
+
+    .section-title i {
+        margin-right: 12px;
+        background: var(--gradient-primary);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-size: 1.6rem;
+    }
+
+    .table-responsive {
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .table {
+        margin-bottom: 0;
+    }
+
+    .table thead th {
+        background: var(--gradient-primary);
+        color: white;
+        font-weight: 600;
+        padding: 1.2rem 1.5rem;
+        border: none;
+        font-size: 1rem;
+    }
+
+    .table tbody td {
+        padding: 1.2rem 1.5rem;
+        vertical-align: middle;
+        border-bottom: 1px solid #f0f0f0;
+        transition: all 0.2s;
+    }
+
+    .table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: rgba(138, 79, 255, 0.05);
+        transform: scale(1.01);
+        transition: all 0.2s;
+    }
+
+    .badge {
+        font-size: 0.85rem;
+        padding: 0.5rem 0.9rem;
+        border-radius: 8px;
+        font-weight: 500;
+        transition: all 0.3s;
+    }
+
+    .badge:hover {
+        transform: scale(1.05);
+    }
+
+    /* OD BUTTON STYLING */
+    .od-btn {
+        background: var(--gradient-primary);
+        color: white;
+        border: none;
+        padding: 0.9rem 1.8rem;
+        border-radius: 12px;
+        font-weight: 600;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: var(--shadow-light);
+    }
+
+    .od-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-medium);
+        color: white;
+    }
+
+    /* FILTER CONTAINER STYLING */
+    .filter-container {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        flex-wrap: wrap;
+        background: rgba(138, 79, 255, 0.05);
+        padding: 1.5rem;
+        border-radius: 12px;
+    }
+
+    .form-control, .form-select {
+        border-radius: 10px;
+        padding: 0.7rem 1rem;
+        border: 1px solid #e0e0e0;
+        transition: all 0.3s;
+    }
+
+    .form-control:focus, .form-select:focus {
+        border-color: var(--primary-purple);
+        box-shadow: 0 0 0 0.2rem rgba(138, 79, 255, 0.25);
+        transform: translateY(-2px);
+    }
+
+    .btn-primary {
+        background: var(--gradient-primary);
+        border: none;
+        border-radius: 10px;
+        padding: 0.7rem 1.5rem;
+        font-weight: 500;
+        transition: all 0.3s;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-medium);
+    }
+
+    /* MARKSHEET SPECIFIC STYLES */
+    .marksheet-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .btn-sm {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.85rem;
+        border-radius: 8px;
+        font-weight: 500;
+        transition: all 0.3s;
+    }
+
+    .btn-sm:hover {
+        transform: translateY(-2px);
+    }
+
+    /* HIGHLIGHT ANIMATION */
+    @keyframes highlight {
+        0% { background-color: rgba(138, 79, 255, 0.1); }
+        100% { background-color: white; }
+    }
+
+    .highlight-section {
+        animation: highlight 2s ease-in-out;
+    }
+
+    /* OD FORM ANIMATION */
+    .collapse.show {
+        animation: fadeIn 0.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-15px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* CHART CONTAINER */
+    .chart-container {
+        background: white;
+        padding: 2rem;
+        border-radius: 18px;
+        box-shadow: var(--shadow-light);
+        margin-bottom: 2rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        animation: fadeIn 1s ease-out;
+    }
+
+    .chart-container::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 8px;
+        height: 100%;
+        background: var(--gradient-primary);
+    }
+
+    /* EVENTS GRID STYLING */
+    .events-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+    }
+
+    .event-card {
+        background: white;
+        border-radius: 18px;
+        box-shadow: var(--shadow-light);
+        overflow: hidden;
+        transition: all 0.4s ease;
+        position: relative;
+        border: 1px solid rgba(138, 79, 255, 0.1);
+    }
+
+    .event-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-strong);
+    }
+
+    .event-header {
+        padding: 1.5rem;
+        background: var(--gradient-primary);
+        color: white;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .event-header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(255,255,255,0.1);
+        transform: translateX(-100%);
+        transition: transform 0.5s ease;
+    }
+
+    .event-card:hover .event-header::before {
+        transform: translateX(0);
+    }
+
+    .event-title {
+        font-size: 1.3rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        position: relative;
+        z-index: 1;
+    }
+
+    .event-date {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.9rem;
+        opacity: 0.9;
+        position: relative;
+        z-index: 1;
+    }
+
+    .event-body {
+        padding: 1.5rem;
+    }
+
+    .event-description {
+        color: #666;
+        margin-bottom: 1.5rem;
+        line-height: 1.5;
+        height: 60px;
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+    }
+
+    .event-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .badge-joined {
+        background: var(--gradient-success);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .no-events {
+        text-align: center;
+        padding: 3rem;
+        color: #666;
+    }
+
+    .no-events i {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        opacity: 0.5;
+    }
+
+    /* EVENT FILTERS */
+    .event-filters {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-bottom: 1.5rem;
+    }
+
+    .filter-btn {
+        background: white;
+        border: 1px solid #e0e0e0;
+        padding: 0.6rem 1.2rem;
+        border-radius: 10px;
+        font-weight: 500;
+        transition: all 0.3s;
+        cursor: pointer;
+    }
+
+    .filter-btn.active {
+        background: var(--gradient-primary);
+        color: white;
+        border-color: var(--primary-purple);
+    }
+
+    .filter-btn:hover:not(.active) {
+        background: rgba(138, 79, 255, 0.05);
+        border-color: var(--primary-purple);
+    }
+
+    /* ANIMATIONS */
+    @keyframes slideInDown {
+        from {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+
+    /* RESPONSIVE ADJUSTMENTS */
+    @media (max-width: 1200px) {
+        .stats-container {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 992px) {
+        .sidebar {
+            width: 80px;
+            overflow: visible;
+        }
+        
+        .sidebar-header h3, .sidebar-header p, .sidebar-menu span {
+            display: none;
+        }
+        
+        .sidebar-menu a {
+            justify-content: center;
+            padding: 1.2rem;
+        }
+        
+        .sidebar-menu i {
+            margin-right: 0;
+            font-size: 1.3rem;
+        }
+        
+        .main-content {
+            margin-left: 80px;
+        }
+
+        .header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .user-info {
+            width: 100%;
+            justify-content: space-between;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .stats-container {
+            grid-template-columns: 1fr;
+        }
+        
+        .filter-container {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        
+        .marksheet-actions {
+            flex-direction: column;
+        }
+
+        .main-content {
+            padding: 1.5rem;
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+        }
+
+        .events-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .event-actions {
+            flex-direction: column;
+            gap: 10px;
+            align-items: flex-start;
+        }
+    }
+
+    /* CUSTOM SCROLLBAR */
+    ::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: var(--primary-purple);
+        border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: var(--dark-purple);
+    }
+
+    /* FLOATING ACTION BUTTON */
+    .fab {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: var(--gradient-primary);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        box-shadow: var(--shadow-strong);
+        z-index: 1000;
+        cursor: pointer;
+        transition: all 0.3s;
+        animation: pulse 2s infinite;
+    }
+
+    .fab:hover {
+        transform: scale(1.1);
+    }
+
+    @keyframes pulse {
+        0% {
+            box-shadow: 0 0 0 0 rgba(138, 79, 255, 0.7);
+        }
+        70% {
+            box-shadow: 0 0 0 15px rgba(138, 79, 255, 0);
+        }
+        100% {
+            box-shadow: 0 0 0 0 rgba(138, 79, 255, 0);
+        }
+    }
+
+    /* NOTIFICATION BELL */
+    .notification-bell {
+        position: relative;
+        cursor: pointer;
+        margin-right: 15px;
+    }
+
+    .notification-bell i {
+        font-size: 1.3rem;
+        color: var(--dark-purple);
+        transition: all 0.3s;
+    }
+
+    .notification-bell:hover i {
+        color: var(--primary-purple);
+        transform: scale(1.1);
+    }
+
+    .notification-count {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background: var(--danger);
+        color: white;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.7rem;
+        font-weight: bold;
+    }
+
+    /* LOADING ANIMATION */
+    .loading {
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        border: 3px solid rgba(255,255,255,.3);
+        border-radius: 50%;
+        border-top-color: #fff;
+        animation: spin 1s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+
+    /* GLOW EFFECT */
+    .glow {
+        box-shadow: 0 0 15px rgba(138, 79, 255, 0.5);
+    }
+
+    /* PARTICLE BACKGROUND */
+    .particles {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    .particle {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(138, 79, 255, 0.1);
+        animation: float 15s infinite linear;
+    }
+
+    @keyframes float {
+        0% {
+            transform: translateY(0) translateX(0) rotate(0deg);
+            opacity: 0;
+        }
+        10% {
+            opacity: 1;
+        }
+        90% {
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-1000px) translateX(1000px) rotate(720deg);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+<!-- Particle Background -->
+<div class="particles" id="particles"></div>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h3>Student Portal</h3>
+            <p>Academic Dashboard</p>
+        </div>
+        <div class="sidebar-menu">
+            <ul>
+                <li><a class="active"><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a></li>
+                <li>
+                    <button class="btn od-btn w-100" data-bs-toggle="collapse" data-bs-target="#applyODForm" aria-expanded="false">
+                        <i class="fas fa-file-alt"></i> <span>Apply OD</span>
+                    </button>
+                </li>
+                <li>
+                    <a href="#marksheets-section" onclick="scrollToMarksheets()">
+                        <i class="fas fa-file-alt"></i> <span>Marksheets</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#events-section" onclick="scrollToEvents()">
+                        <i class="fas fa-calendar-alt"></i> <span>Events</span>
+                    </a>
+                </li>
+                <li><a href="{% url 'student_logout' %}"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a></li>
+            </ul>
+        </div>
+        <div class="sidebar-footer">
+            <small>© 2023 Academic Portal</small>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+
+        <!-- HEADER -->
+        <div class="header">
+            <h1><i class="fas fa-user-graduate"></i> Welcome, {{ student.user.username }}</h1>
+            <div class="user-info">
+                <div class="notification-bell" onclick="toggleNotifications()">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-count">3</span>
+                </div>
+                <div class="user-details">
+                    <div class="student-id">Student ID: {{ student.student_id }}</div>
+                    <div class="date">
+                        <i class="fas fa-calendar-alt"></i> {{ selected_date }}
+                    </div>
+                </div>
+                <div class="user-avatar">
+                    {{ student.user.username|first|upper }}
+                </div>
+            </div>
+        </div>
+
+        <!-- STAT CARDS -->
+        <div class="stats-container">
+            <div class="stat-card present">
+                <div class="stat-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-value">{{ total_present }}</div>
+                <div class="stat-label">Total Present</div>
+                <div class="progress">
+                    <div class="progress-bar bg-success" role="progressbar" style="width: {{ attendance_percentage }}%"></div>
+                </div>
+                <div class="attendance-percentage">{{ attendance_percentage }}%</div>
+            </div>
+            <div class="stat-card absent">
+                <div class="stat-icon">
+                    <i class="fas fa-times-circle"></i>
+                </div>
+                <div class="stat-value">{{ total_absent }}</div>
+                <div class="stat-label">Total Absent</div>
+            </div>
+            <div class="stat-card today">
+                <div class="stat-icon">
+                    <i class="fas fa-calendar-day"></i>
+                </div>
+                <div class="stat-value">{{ selected_date }}</div>
+                <div class="stat-label">Selected Date</div>
+            </div>
+            <div class="stat-card marksheets">
+                <div class="stat-icon">
+                    <i class="fas fa-file-certificate"></i>
+                </div>
+                <div class="stat-value">{{ marksheets|length }}</div>
+                <div class="stat-label">Marksheets</div>
+            </div>
+            <div class="stat-card events">
+                <div class="stat-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="stat-value">{{ events|length }}</div>
+                <div class="stat-label">Upcoming Events</div>
+            </div>
+        </div>
+
+        <!-- DATE FILTER -->
+        <div class="table-container">
+            <h4 class="section-title"><i class="fas fa-filter"></i> Filter by Date</h4>
+            <div class="filter-container">
+                <form method="get" class="d-flex gap-3 align-items-center flex-wrap" id="dateFilterForm">
+                    <input type="date" name="date" class="form-control" style="width:250px;" value="{{ selected_date }}" id="dateFilter">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-search"></i> Search
+                    </button>
+                    <a href="?" class="btn btn-outline-secondary">
+                        <i class="fas fa-sync"></i> Reset
+                    </a>
+                </form>
+            </div>
+        </div>
+
+        <!-- PERIOD-WISE ATTENDANCE -->
+        <div class="table-container">
+            <h4 class="section-title"><i class="fas fa-calendar-check"></i> Attendance for {{ selected_date }}</h4>
+            <div class="table-responsive">
+                <table class="table table-hover table-striped">
+                    <thead>
+                        <tr>
+                            <th>Period</th>
+                            <th>Status</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for rec in records %}
+                        <tr>
+                            <td>Period {{ rec.period }}</td>
+                            <td>
+                                {% if rec.status == "Present" %}
+                                    <span class="badge bg-success"><i class="fas fa-check"></i> Present</span>
+                                {% else %}
+                                    <span class="badge bg-danger"><i class="fas fa-times"></i> Absent</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ rec.time|default:"-" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- OD Apply Form -->
+        <div class="collapse mb-4" id="applyODForm">
+            <div class="card card-body shadow" style="border-radius: 18px; border: none;">
+                <h5 class="section-title" style="border-bottom: none; margin-bottom: 1rem;"><i class="fas fa-file-medical"></i> Apply On-Duty Request</h5>
+                <form method="post" action="{% url 'apply_od' %}" id="odForm">
+                    {% csrf_token %}
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="odDate" class="form-label">Date</label>
+                            <input type="date" name="date" id="odDate" class="form-control" required>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="odPeriod" class="form-label">Period</label>
+                            <select name="period" id="odPeriod" class="form-select" required>
+                                {% for i in periods %}
+                                <option value="{{ i }}">Period {{ i }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="odReason" class="form-label">Reason</label>
+                            <textarea name="reason" id="odReason" rows="1" class="form-control" placeholder="Brief reason for OD" required></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn od-btn mt-2" style="width: fit-content;" id="submitOD">
+                        <i class="fas fa-paper-plane"></i> Submit OD Request
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- OD REQUESTS TABLE -->
+        <div class="table-container">
+            <h4 class="section-title"><i class="fas fa-clipboard-list"></i> Your OD Requests</h4>
+            <div class="table-responsive">
+                <table class="table table-hover table-striped">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Period</th>
+                            <th>Reason</th>
+                            <th>Status</th>
+                            <th>Applied On</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for od in od_requests %}
+                        <tr>
+                            <td>{{ od.date }}</td>
+                            <td>Period {{ od.period }}</td>
+                            <td>{{ od.reason }}</td>
+                            <td>
+                                {% if od.status == "Approved" %}
+                                    <span class="badge bg-success"><i class="fas fa-check-circle"></i> Approved</span>
+                                {% elif od.status == "Rejected" %}
+                                    <span class="badge bg-danger"><i class="fas fa-times-circle"></i> Rejected</span>
+                                {% else %}
+                                    <span class="badge bg-warning text-dark"><i class="fas fa-clock"></i> Pending</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ od.applied_on }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" class="text-center py-4">
+                                <i class="fas fa-inbox fa-2x text-muted mb-2"></i>
+                                <p class="text-muted">No OD requests yet.</p>
+                                <button class="btn od-btn" data-bs-toggle="collapse" data-bs-target="#applyODForm">
+                                    <i class="fas fa-plus"></i> Apply for OD
+                                </button>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- MARKSHEETS SECTION -->
+        <div class="table-container" id="marksheets-section">
+            <h4 class="section-title"><i class="fas fa-file-certificate"></i> Your Marksheets</h4>
+            <div class="table-responsive">
+                <table class="table table-hover table-striped">
+                    <thead>
+                        <tr>
+                            <th>Exam Type</th>
+                            <th>Document</th>
+                            <th>Uploaded On</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for marksheet in marksheets %}
+                        <tr>
+                            <td><strong>{{ marksheet.exam_type }}</strong></td>
+                            <td>
+                                <i class="fas fa-file-pdf text-danger"></i>
+                                {{ marksheet.marksheet_file.name|slice:"12:" }}
+                            </td>
+                            <td>{{ marksheet.uploaded_at|date:"M d, Y" }}</td>
+                            <td>
+                                <div class="marksheet-actions">
+                                    <a href="{{ marksheet.marksheet_file.url }}" 
+                                       target="_blank" 
+                                       class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-eye"></i> View
+                                    </a>
+                                    <a href="{{ marksheet.marksheet_file.url }}" 
+                                       download 
+                                       class="btn btn-sm btn-outline-success">
+                                        <i class="fas fa-download"></i> Download
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" class="text-center py-4">
+                                <i class="fas fa-file-alt fa-2x text-muted mb-2"></i>
+                                <p class="text-muted">No marksheets available yet.</p>
+                                <small class="text-info">
+                                    <i class="fas fa-info-circle"></i> 
+                                    Marksheets will be uploaded by your institution.
+                                </small>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    <!-- EVENTS SECTION -->
+<div class="table-container" id="events-section">
+    <h4 class="section-title"><i class="fas fa-calendar-alt"></i> Upcoming Events</h4>
+
+    <!-- Event Filters -->
+    <div class="event-filters">
+        <div class="filter-btn active" data-filter="all">All Events</div>
+        <div class="filter-btn" data-filter="joined">Joined Events</div>
+        <div class="filter-btn" data-filter="upcoming">Upcoming Events</div>
+    </div>
+
+    {% if events %}
+    <div class="events-grid" id="eventsGrid">
+        {% for event in events %}
+        <div class="event-card"
+             data-status="{% if event.id in joined_event_ids %}joined{% else %}not-joined{% endif %}"
+             data-date="{{ event.event_datetime|date:'Y-m-d' }}">
+
+            <div class="event-header">
+                <h5 class="event-title">{{ event.title }}</h5>
+                <div class="event-date">
+                    <i class="fas fa-calendar-day"></i>
+                    {{ event.event_datetime }}
+                </div>
+            </div>
+
+            <div class="event-body">
+                <p class="event-description">{{ event.description }}</p>
+
+                <div class="event-actions">
+
+                    <!-- CASE 1: Already Joined -->
+                    {% if event.id in joined_event_ids %}
+                        <span class="badge-joined">
+                            <i class="fas fa-check-circle"></i> Joined
+                        </span>
+
+                    <!-- CASE 2: Event Finished -->
+                    {% elif event.event_over %}
+                        <span class="badge badge-danger" style="background:#b02a37;">
+                            <i class="fas fa-clock"></i> Event Finished
+                        </span>
+
+                    <!-- CASE 3: Can Join -->
+                    {% else %}
+                        <form method="post" action="{% url 'join-event' event.id %}" class="join-event-form">
+                            {% csrf_token %}
+
+                            {% if event.competitions.exists %}
+                                <div class="mb-2">
+                                    <select name="competition_id" class="form-select" required>
+                                        <option value="" disabled selected>Select Competition</option>
+                                        {% for comp in event.competitions.all %}
+                                            <option value="{{ comp.id }}">{{ comp.name }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                            {% endif %}
+
+                            <button type="submit" class="btn od-btn">
+                                <i class="fas fa-user-plus"></i> Join Event
+                            </button>
+                        </form>
+                    {% endif %}
+
+                    <a href="{% url 'student-event-detail' event.id %}" class="btn btn-outline-primary btn-sm">
+                        <i class="fas fa-info-circle"></i> Details
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="no-events">
+        <i class="fas fa-calendar-times"></i>
+        <h5>No Events Available</h5>
+        <p>Check back later for upcoming events.</p>
+    </div>
+    {% endif %}
+</div>
+
+        <!-- ALL RECORDS -->
+        <div class="table-container">
+            <h4 class="section-title"><i class="fas fa-history"></i> All Attendance Records</h4>
+            <div class="table-responsive">
+                <table class="table table-hover table-striped">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Period</th>
+                            <th>Status</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for record in all_records %}
+                        <tr>
+                            <td>{{ record.date }}</td>
+                            <td>Period {{ record.period }}</td>
+                            <td>
+                                {% if record.status == "Present" %}
+                                    <span class="badge bg-success"><i class="fas fa-check"></i> Present</span>
+                                {% else %}
+                                    <span class="badge bg-danger"><i class="fas fa-times"></i> Absent</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ record.time|default:"-" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- PIE CHART -->
+        <div class="chart-container">
+            <h4 class="section-title"><i class="fas fa-chart-pie"></i> Attendance Summary</h4>
+            <div class="d-flex justify-content-center">
+                <canvas id="attendanceChart" style="max-width: 400px; max-height: 400px;"></canvas>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- FLOATING ACTION BUTTON -->
+<div class="fab" onclick="scrollToTop()">
+    <i class="fas fa-arrow-up"></i>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// Create particle background
+function createParticles() {
+    const particlesContainer = document.getElementById('particles');
+    const particleCount = 30;
+    
+    for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        
+        // Random size between 5 and 20px
+        const size = Math.random() * 15 + 5;
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        
+        // Random position
+        particle.style.left = `${Math.random() * 100}%`;
+        particle.style.top = `${Math.random() * 100}%`;
+        
+        // Random animation duration between 10 and 30 seconds
+        const duration = Math.random() * 20 + 10;
+        particle.style.animationDuration = `${duration}s`;
+        
+        // Random delay
+        particle.style.animationDelay = `${Math.random() * 5}s`;
+        
+        particlesContainer.appendChild(particle);
+    }
+}
+
+// Initialize Chart
+const ctx = document.getElementById('attendanceChart');
+
+new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+        labels: ['Present', 'Absent'],
+        datasets: [{
+            data: [{{ total_present }}, {{ total_absent }}],
+            backgroundColor: ['#2ecc71','#e74c3c'],
+            borderColor: ['#27ae60', '#c0392b'],
+            borderWidth: 2,
+            hoverOffset: 15
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                position: 'bottom',
+                labels: {
+                    font: {
+                        size: 14,
+                        family: "'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif"
+                    },
+                    padding: 20
+                }
+            },
+            tooltip: {
+                backgroundColor: 'rgba(0, 0, 0, 0.7)',
+                titleFont: {
+                    size: 14
+                },
+                bodyFont: {
+                    size: 13
+                },
+                callbacks: {
+                    label: function(context) {
+                        let label = context.label || '';
+                        let value = context.raw || 0;
+                        let total = context.dataset.data.reduce((a, b) => a + b, 0);
+                        let percentage = Math.round((value / total) * 100);
+                        return `${label}: ${value} (${percentage}%)`;
+                    }
+                }
+            }
+        },
+        animation: {
+            animateScale: true,
+            animateRotate: true,
+            duration: 1500
+        }
+    }
+});
+
+// Event filtering functionality
+document.addEventListener('DOMContentLoaded', function() {
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const eventCards = document.querySelectorAll('.event-card');
+    
+    filterButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            // Remove active class from all buttons
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            // Add active class to clicked button
+            this.classList.add('active');
+            
+            const filterValue = this.getAttribute('data-filter');
+            
+            // Filter events
+            eventCards.forEach(card => {
+                const status = card.getAttribute('data-status');
+                const eventDate = new Date(card.getAttribute('data-date'));
+                const today = new Date();
+                
+                if (filterValue === 'all') {
+                    card.style.display = 'block';
+                } else if (filterValue === 'joined') {
+                    card.style.display = status === 'joined' ? 'block' : 'none';
+                } else if (filterValue === 'upcoming') {
+                    card.style.display = eventDate >= today ? 'block' : 'none';
+                }
+                
+                // Add animation when showing cards
+                if (card.style.display === 'block') {
+                    card.style.animation = 'fadeIn 0.5s ease-out';
+                }
+            });
+        });
+    });
+    
+    // Add loading animation to event join forms
+    const joinEventForms = document.querySelectorAll('.join-event-form');
+    joinEventForms.forEach(form => {
+        form.addEventListener('submit', function(e) {
+            const submitBtn = this.querySelector('button[type="submit"]');
+            submitBtn.innerHTML = '<div class="loading"></div> Joining...';
+            submitBtn.disabled = true;
+            
+            // In a real implementation, this would be handled by the form submission
+            // For demo purposes, we'll simulate a delay
+            setTimeout(() => {
+                submitBtn.innerHTML = '<i class="fas fa-check"></i> Joined!';
+                setTimeout(() => {
+                    // Reload the page to reflect the change
+                    window.location.reload();
+                }, 1500);
+            }, 1500);
+        });
+    });
+    
+    // Create particle background
+    createParticles();
+    
+    // Add hover effect to table containers
+    const tableContainers = document.querySelectorAll('.table-container');
+    tableContainers.forEach(container => {
+        container.addEventListener('mouseenter', function() {
+            this.style.boxShadow = '0 8px 25px rgba(0,0,0,0.1)';
+        });
+        container.addEventListener('mouseleave', function() {
+            this.style.boxShadow = '0 4px 20px rgba(0,0,0,0.08)';
+        });
+    });
+    
+    // Auto-focus on OD form when opened
+    const odForm = document.getElementById('applyODForm');
+    odForm.addEventListener('shown.bs.collapse', function() {
+        document.getElementById('odDate').focus();
+    });
+    
+    // Add loading animation to OD form submission
+    const submitOD = document.getElementById('submitOD');
+    const odFormElement = document.getElementById('odForm');
+    
+    if (odFormElement) {
+        odFormElement.addEventListener('submit', function(e) {
+            submitOD.innerHTML = '<div class="loading"></div> Submitting...';
+            submitOD.disabled = true;
+            
+            // Simulate form submission (remove this in production)
+            setTimeout(function() {
+                submitOD.innerHTML = '<i class="fas fa-check"></i> Submitted!';
+                setTimeout(function() {
+                    submitOD.innerHTML = '<i class="fas fa-paper-plane"></i> Submit OD Request';
+                    submitOD.disabled = false;
+                }, 2000);
+            }, 1500);
+        });
+    }
+    
+    // Add real-time date update
+    function updateDateTime() {
+        const now = new Date();
+        const options = { 
+            weekday: 'long', 
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+        };
+        const dateString = now.toLocaleDateString('en-US', options);
+        
+        const dateElements = document.querySelectorAll('.date');
+        dateElements.forEach(el => {
+            if (!el.querySelector('.time')) {
+                const timeSpan = document.createElement('span');
+                timeSpan.className = 'time';
+                timeSpan.textContent = ' | ' + now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+                el.appendChild(timeSpan);
+            } else {
+                el.querySelector('.time').textContent = ' | ' + now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+            }
+        });
+    }
+    
+    // Update time every minute
+    updateDateTime();
+    setInterval(updateDateTime, 60000);
+    
+    // Add glow effect to important elements on hover
+    const importantElements = document.querySelectorAll('.stat-card, .header, .table-container');
+    importantElements.forEach(el => {
+        el.addEventListener('mouseenter', function() {
+            this.classList.add('glow');
+        });
+        el.addEventListener('mouseleave', function() {
+            this.classList.remove('glow');
+        });
+    });
+    
+    // Animate progress bars on scroll
+    function animateProgressBars() {
+        const progressBars = document.querySelectorAll('.progress-bar');
+        progressBars.forEach(bar => {
+            const width = bar.style.width;
+            bar.style.width = '0%';
+            
+            setTimeout(() => {
+                bar.style.width = width;
+            }, 500);
+        });
+    }
+    
+    // Trigger progress bar animation when they come into view
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                animateProgressBars();
+            }
+        });
+    }, { threshold: 0.5 });
+    
+    const progressContainers = document.querySelectorAll('.stat-card');
+    progressContainers.forEach(container => {
+        observer.observe(container);
+    });
+});
+
+// Function to scroll to events section
+function scrollToEvents() {
+    const eventsSection = document.getElementById('events-section');
+    if (eventsSection) {
+        eventsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        // Add highlight effect
+        eventsSection.classList.add('highlight-section');
+        setTimeout(() => {
+            eventsSection.classList.remove('highlight-section');
+        }, 2000);
+    }
+}
+
+// Function to scroll to marksheets section
+function scrollToMarksheets() {
+    const marksheetsSection = document.getElementById('marksheets-section');
+    if (marksheetsSection) {
+        marksheetsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        // Add highlight effect
+        marksheetsSection.classList.add('highlight-section');
+        setTimeout(() => {
+            marksheetsSection.classList.remove('highlight-section');
+        }, 2000);
+    }
+}
+
+// Function to scroll to top
+function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Function to toggle notifications (placeholder)
+function toggleNotifications() {
+    alert('Notifications feature coming soon!');
+    // In a real application, this would show a dropdown with notifications
+}
+
+// Update the attendance percentage display
+document.addEventListener('DOMContentLoaded', function() {
+    const attendancePercentage = {{ attendance_percentage|default:0 }};
+    const percentageElement = document.querySelector('.attendance-percentage');
+    if (percentageElement) {
+        percentageElement.textContent = attendancePercentage + '%';
+    }
+    
+    // Update progress bar
+    const progressBar = document.querySelector('.progress-bar');
+    if (progressBar) {
+        progressBar.style.width = attendancePercentage + '%';
+    }
+    
+    // Show/hide floating action button based on scroll position
+    window.addEventListener('scroll', function() {
+        const fab = document.querySelector('.fab');
+        if (window.scrollY > 300) {
+            fab.style.display = 'flex';
+        } else {
+            fab.style.display = 'none';
+        }
+    });
+    
+    // Add typing effect to welcome message
+    const welcomeText = "Welcome, {{ student.user.username }}";
+    const welcomeElement = document.querySelector('.header h1');
+    if (welcomeElement) {
+        let i = 0;
+        const originalHTML = welcomeElement.innerHTML;
+        welcomeElement.innerHTML = '';
+        
+        function typeWriter() {
+            if (i < welcomeText.length) {
+                welcomeElement.innerHTML += welcomeText.charAt(i);
+                i++;
+                setTimeout(typeWriter, 100);
+            } else {
+                // Restore the icon after typing
+                setTimeout(() => {
+                    welcomeElement.innerHTML = '<i class="fas fa-user-graduate"></i> ' + welcomeText;
+                }, 500);
+            }
+        }
+        
+        // Start typing effect after a short delay
+        setTimeout(typeWriter, 1000);
+    }
+});
+</script>
+</body>
+</html>

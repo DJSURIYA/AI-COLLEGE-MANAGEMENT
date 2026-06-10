@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard - Mental Health Risk Analytics</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+    :root {
+        --primary-purple: #8a4fff;
+        --light-purple: #e6d9ff;
+        --dark-purple: #6a3bc2;
+        --text-color: #333;
+        --mild-blue: #5dade2;
+        --light-bg: #f9f7ff;
+        --sidebar-width: 250px;
+    }
+    body { background-color: #f5f7fb; color: var(--text-color); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; }
+    .dashboard-container { display: flex; min-height: 100vh; }
+    .sidebar {
+        width: var(--sidebar-width);
+        background: linear-gradient(180deg, var(--primary-purple), var(--dark-purple));
+        color: white;
+        position: fixed; height: 100vh; overflow-y: auto;
+    }
+    .sidebar-header { padding: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.1); text-align: center; }
+    .sidebar-header h3 { margin: 0; font-weight: 700; }
+    .sidebar-menu ul { list-style: none; padding: 0; }
+    .sidebar-menu a { display: flex; align-items: center; padding: 0.8rem 1.5rem; color: white; text-decoration: none; transition: 0.3s; }
+    .sidebar-menu a:hover, .sidebar-menu a.active { background-color: rgba(255,255,255,0.1); border-left: 4px solid white; }
+
+    .main-content { flex: 1; margin-left: var(--sidebar-width); padding: 1.5rem; }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0; }
+    .header h1 { color: var(--dark-purple); font-weight: 700; }
+
+    .filter-section { margin-bottom: 2rem; background: white; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); padding: 1rem 1.5rem; }
+    .stats-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+    .stat-card { background: white; border-radius: 10px; padding: 1.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border-left: 4px solid var(--primary-purple); }
+    .stat-card.high-risk { border-left-color: #e74c3c; }
+    .stat-card.moderate-risk { border-left-color: #f39c12; }
+
+
+    .stat-card.low-risk { border-left-color: #2ecc71; }
+    .stat-card i { font-size: 1.8rem; margin-bottom: 0.5rem; }
+    
+    .charts-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 1.5rem; }
+    .chart-card { background: white; border-radius: 10px; padding: 1.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+
+    .company-list { background: white; border-radius: 10px; padding: 1.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+    .company-item { display: flex; align-items: center; padding: 1rem; border-bottom: 1px solid #f0f0f0; }
+    .company-logo { width: 40px; height: 40px; border-radius: 8px; background: var(--light-purple); display: flex; align-items: center; justify-content: center; margin-right: 1rem; color: var(--dark-purple); font-weight: bold; }
+    .risk-badge { padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
+    .risk-high { background: #ffeaea; color: #e74c3c; }
+    .risk-moderate { background: #fff4e5; color: #f39c12; }
+
+    .risk-low { background: #e8f7ef; color: #2ecc71; }
+</style>
+</head>
+<body>
+<div class="dashboard-container">
+    <div class="sidebar">
+        <div class="sidebar-header"><h3>MH Analytics</h3><p>Admin Dashboard</p></div>
+        <div class="sidebar-menu">
+            <ul>
+                <li><a href="#" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="#"><i class="fas fa-chart-pie"></i> Analytics</a></li>
+                <li><a href="{% url 'logout_view' %}"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <h1>Mental Health Risk Dashboard</h1>
+            <div class="user-info">
+                <img src="https://ui-avatars.com/api/?name=Admin+User&background=8a4fff&color=fff" width="40" height="40" style="border-radius:50%;">
+                <span>Admin User</span>
+            </div>
+        </div>
+
+        <div class="filter-section">
+            <form method="get" class="d-flex gap-3 mb-4">
+
+  <select name="company" class="form-select" style="width: 200px;">
+    <option value="All">All Companies</option>
+    {% for company in companies %}
+      <option value="{{ company }}" {% if selected_company == company %}selected{% endif %}>
+        {{ company }}
+      </option>
+    {% endfor %}
+  </select>
+
+
+  <select name="period" class="form-select" style="width: 200px;">
+    <option value="">All Time</option>
+    <option value="week" {% if selected_period == 'week' %}selected{% endif %}>Last 7 Days</option>
+    <option value="month" {% if selected_period == 'month' %}selected{% endif %}>Last 30 Days</option>
+    <option value="year" {% if selected_period == 'year' %}selected{% endif %}>Last Year</option>
+  </select>
+
+  <button type="submit" class="btn btn-primary">Filter</button>
+</form>
+        </div>
+
+        <div class="stats-container">
+            <div class="stat-card high-risk"><i class="fas fa-exclamation-triangle"></i><div class="stat-value">{{ high_count }}</div><div class="stat-label">High Risk</div></div>
+            <div class="stat-card moderate-risk"><i class="fas fa-minus-circle"></i><div class="stat-value">{{ moderate_count }}</div><div class="stat-label">Moderate Risk</div></div>
+           
+            <div class="stat-card low-risk"><i class="fas fa-check-circle"></i><div class="stat-value">{{ low_count }}</div><div class="stat-label">Low Risk</div></div>
+        </div>
+
+        <div class="charts-container">
+            <div class="chart-card">
+                <h3>Overall Risk Distribution</h3>
+                <canvas id="overallRiskChart"></canvas>
+            </div>
+            <div class="chart-card">
+                <h3>Risk Comparison by Company</h3>
+                <canvas id="companyRiskChart"></canvas>
+            </div>
+        </div>
+
+        <div class="company-list">
+            <h3>Company Risk Breakdown</h3>
+            {% for c in company_data %}
+            <div class="company-item">
+                <div class="company-logo">{{ c.company|slice:":1" }}</div>
+                <div>{{ c.company }}</div>
+                <div class="ms-auto">
+                    <span class="risk-badge risk-high">{{ c.high }}% High</span>
+                    <span class="risk-badge risk-moderate">{{ c.moderate }}% Moderate</span>
+                    
+                    <span class="risk-badge risk-low">{{ c.low }}% Low</span>
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-center text-muted">No data available.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<script>
+    const overallData = {
+        high: {{ high_count }},
+        moderate: {{ moderate_count }},
+        
+        low: {{ low_count }}
+    };
+
+    const companyLabels = [{% for c in company_data %}'{{ c.company }}',{% endfor %}];
+    const highValues = [{% for c in company_data %}{{ c.high }},{% endfor %}];
+    const moderateValues = [{% for c in company_data %}{{ c.moderate }},{% endfor %}];
+
+    const lowValues = [{% for c in company_data %}{{ c.low }},{% endfor %}];
+
+    document.addEventListener('DOMContentLoaded', function() {
+        new Chart(document.getElementById('overallRiskChart'), {
+            type: 'pie',
+            data: {
+                labels: ['High', 'Moderate','Low'],
+                datasets: [{
+                    data: [overallData.high, overallData.moderate,overallData.low],
+                    backgroundColor: ['#e74c3c', '#f39c12', '#5dade2', '#2ecc71']
+                }]
+            },
+            options: { plugins: { legend: { position: 'bottom' } } }
+        });
+
+        new Chart(document.getElementById('companyRiskChart'), {
+            type: 'bar',
+            data: {
+                labels: companyLabels,
+                datasets: [
+                    { label: 'High', data: highValues, backgroundColor: '#e74c3c' },
+                    { label: 'Moderate', data: moderateValues, backgroundColor: '#f39c12' },
+                    
+                    { label: 'Low', data: lowValues, backgroundColor: '#2ecc71' }
+                ]
+            },
+            options: {
+                scales: { y: { beginAtZero: true, max: 100, ticks: { callback: v => v + '%' } } },
+                plugins: { legend: { position: 'bottom' } }
+            }
+        });
+    });
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+

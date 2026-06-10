@@ -1,0 +1,509 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ event.title }}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        /* ===== Your original CSS ===== */
+        :root {
+            --primary-color: #6c63ff;
+            --secondary-color: #f8f9fa;
+            --accent-color: #ff6584;
+            --success-color: #4caf50;
+            --warning-color: #ff9800;
+            --text-color: #333;
+            --light-text: #777;
+        }
+        body {
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+        @keyframes gradient { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+        .container { max-width: 1000px; }
+        .event-header, .participants-card, .countdown-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            padding: 35px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .event-title { color: var(--primary-color); font-weight: 800; font-size: 2.5rem; margin-bottom: 20px; }
+        .btn-success { background: linear-gradient(135deg, var(--primary-color), #8a84ff); border: none; padding: 15px 35px; border-radius: 12px; font-weight: 600; }
+        .btn-secondary { background: linear-gradient(135deg, #6c757d, #8a8a8a); border: none; padding: 15px 35px; border-radius: 12px; font-weight: 600; }
+
+        .participants-list { margin-top: 15px; }
+        .participant-item { display: flex; align-items: center; padding: 20px; border-bottom: 1px solid rgba(0,0,0,0.05); border-radius: 12px; margin-bottom: 10px; transition: all 0.3s ease; }
+        .participant-item:hover { background: rgba(108, 99, 255, 0.05); transform: translateX(10px); }
+        .participant-avatar { width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, var(--primary-color), var(--accent-color)); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 1.5rem; margin-right: 20px; }
+
+        .competition-filter-container { overflow-x: auto; white-space: nowrap; padding-bottom: 10px; margin-bottom: 20px; }
+        .competition-filter { display: inline-block; margin-right: 10px; padding: 8px 20px; border-radius: 50px; border: 2px solid var(--primary-color); background: transparent; color: var(--primary-color); font-weight: 600; cursor: pointer; transition: all 0.3s; }
+        .competition-filter.active { background: var(--primary-color); color: #fff; }
+        .competition-filter:hover { transform: translateY(-3px); }
+
+        @media (max-width: 768px) {
+            .event-title { font-size: 2rem; }
+            .participant-avatar { width: 50px; height: 50px; font-size: 1.2rem; }
+        }
+
+        /* ===== NEW ENHANCEMENTS ===== */
+        
+        /* Floating elements */
+        .floating-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .shape {
+            position: absolute;
+            opacity: 0.1;
+            border-radius: 50%;
+            background: white;
+            animation: float 15s infinite linear;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-100vh) rotate(360deg); }
+        }
+        
+        /* Enhanced cards with gradient borders */
+        .countdown-card, .event-header, .participants-card {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .countdown-card::before, .event-header::before, .participants-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+        }
+        
+        /* Enhanced countdown timer */
+        .countdown-title {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .event-status {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .status-upcoming {
+            background: linear-gradient(135deg, var(--primary-color), #8a84ff);
+            color: white;
+        }
+        
+        .status-ongoing {
+            background: linear-gradient(135deg, var(--warning-color), #ffb74d);
+            color: white;
+        }
+        
+        .status-completed {
+            background: linear-gradient(135deg, #6c757d, #8a8a8a);
+            color: white;
+        }
+        
+        .countdown-timer {
+            display: flex;
+            justify-content: space-between;
+            margin: 25px 0;
+        }
+        
+        .countdown-item {
+            text-align: center;
+            flex: 1;
+        }
+        
+        .countdown-value {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 10px rgba(108, 99, 255, 0.2);
+            line-height: 1;
+        }
+        
+        .countdown-label {
+            font-size: 1rem;
+            color: var(--light-text);
+            margin-top: 5px;
+            font-weight: 600;
+        }
+        
+        /* Enhanced buttons */
+        .btn-success, .btn-secondary {
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(108, 99, 255, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-success:hover, .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(108, 99, 255, 0.6);
+        }
+        
+        .btn-success:active, .btn-secondary:active {
+            transform: translateY(1px);
+        }
+        
+        .btn-success::after, .btn-secondary::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-success:hover::after, .btn-secondary:hover::after {
+            left: 100%;
+        }
+        
+        /* Enhanced participant items */
+        .participant-item {
+            background: rgba(255, 255, 255, 0.7);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .participant-avatar {
+            box-shadow: 0 5px 15px rgba(108, 99, 255, 0.3);
+        }
+        
+        /* Enhanced form elements */
+        .form-select {
+            border-radius: 10px;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s;
+        }
+        
+        .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(108, 99, 255, 0.25);
+        }
+        
+        /* Pulse animation for status */
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        /* Enhanced empty state */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--light-text);
+        }
+        
+        .empty-icon {
+            font-size: 4rem;
+            color: var(--light-text);
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+        
+        /* Hidden message for students */
+        .hidden-message {
+            background: linear-gradient(135deg, rgba(108, 99, 255, 0.1), rgba(255, 101, 132, 0.1));
+            border-left: 5px solid var(--primary-color);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating shapes background -->
+    <div class="floating-shapes" id="floatingShapes"></div>
+
+    <div class="container py-5">
+        <!-- Countdown Timer -->
+        <div class="countdown-card animate__animated animate__fadeInDown">
+            <h3 class="countdown-title">Countdown to Event</h3>
+            <div id="eventStatus" class="event-status status-upcoming pulse">Upcoming Event</div>
+            <div class="countdown-timer">
+                <div class="countdown-item">
+                    <div class="countdown-value" id="days">00</div>
+                    <div class="countdown-label">Days</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="hours">00</div>
+                    <div class="countdown-label">Hours</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="minutes">00</div>
+                    <div class="countdown-label">Minutes</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="seconds">00</div>
+                    <div class="countdown-label">Seconds</div>
+                </div>
+            </div>
+            <p class="text-muted mb-0">Event Date: {{ event.event_datetime|date:"d M Y — h:i A" }}</p>
+        </div>
+
+        <!-- Event Header -->
+        <div class="event-header animate__animated animate__fadeIn animate__delay-1s">
+            <h1 class="event-title">{{ event.title }}</h1>
+            <p class="event-description">{{ event.description }}</p>
+
+            <!-- Join Event -->
+            {% if student %}
+            <div class="d-flex align-items-center mb-3">
+                {% if event_over %}
+                    <button class="btn btn-dark w-100" disabled>
+                        <i class="fas fa-clock me-2"></i> Event Time Finished
+                    </button>
+                {% else %}
+                    {% if already_joined %}
+                        <button class="btn btn-secondary" disabled>Already Joined</button>
+                        {% if student_competition %}
+                            <p class="mt-2 text-muted">
+                                Your competition: <span class="fw-bold text-primary">{{ student_competition.name }}</span>
+                            </p>
+                        {% endif %}
+                    {% else %}
+                        <form method="post" action="" class="w-100">
+                            {% csrf_token %}
+                            {% if event.competitions.exists %}
+                            <div class="mb-3">
+                                <label for="competitionSelect" class="form-label fw-bold">Select Competition:</label>
+                                <select name="competition_id" id="competitionSelect" class="form-select" required>
+                                    <option value="" disabled selected>Select Competition</option>
+                                    {% for comp in event.competitions.all %}
+                                        <option value="{{ comp.id }}">{{ comp.name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            {% endif %}
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-user-plus me-2"></i>Join Event
+                            </button>
+                        </form>
+                    {% endif %}
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Show participants list only to non-students -->
+        {% if not student %}
+            <!-- Competition Filter Buttons -->
+            {% if event.competitions.exists %}
+            <div class="competition-filter-container">
+                <button class="competition-filter active" data-comp-id="all">All</button>
+                {% for comp in event.competitions.all %}
+                    <button class="competition-filter" data-comp-id="{{ comp.id }}">{{ comp.name }}</button>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <!-- Participants List -->
+            <div class="participants-card animate__animated animate__fadeInUp animate__delay-2s">
+                <h3 class="countdown-title">Event Participants</h3>
+
+                <!-- Download Button -->
+                <a href="{% url 'download-event' event.id %}" class="btn btn-success btn-sm">
+                    <i class="fas fa-download"></i> Download Participants
+                </a>
+
+                {% if participants %}
+                <div class="participants-list">
+                    {% for p in participants %}
+                    <div class="participant-item" data-comp-id="{% if p.competition %}{{ p.competition.id }}{% else %}all{% endif %}">
+                        <div class="participant-avatar">{{ p.student.name|first|upper }}</div>
+                        <div>
+                            <h5>{{ p.student.name }}</h5>
+                            {% if p.competition %}
+                                <p class="text-muted mb-0">Competition: 
+                                    <span class="fw-bold text-primary">{{ p.competition.name }}</span>
+                                </p>
+                            {% endif %}
+                            <p class="text-muted mb-0">Joined {{ p.timestamp|date:"M d, Y" }}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <i class="fas fa-user-friends empty-icon"></i>
+                    <h4>No participants yet</h4>
+                    <p>Be the first to join this event!</p>
+                </div>
+                {% endif %}
+            </div>
+        
+        {% else %}
+            <!-- Show this message to logged-in students -->
+            <div class="participants-card animate__animated animate__fadeInUp animate__delay-2s">
+                <h3 class="countdown-title">Event Status</h3>
+                <div class="empty-state">
+                    <i class="fas fa-user-lock empty-icon"></i>
+                    <h4>Participants List Hidden</h4>
+                    <p>To maintain fairness and prevent bias, the participants list is only visible to event organizers.</p>
+                    
+                    <div class="hidden-message">
+                        <h5><i class="fas fa-info-circle me-2"></i>Your Registration Status</h5>
+                        {% if already_joined %}
+                            <p class="text-success mb-0">
+                                <i class="fas fa-check-circle me-2"></i>
+                                You are successfully registered for this event
+                                {% if student_competition %}
+                                    in the <strong>{{ student_competition.name }}</strong> competition
+                                {% endif %}
+                            </p>
+                        {% else %}
+                            <p class="text-warning mb-0">
+                                <i class="fas fa-exclamation-circle me-2"></i>
+                                You haven't joined this event yet. Use the form above to register.
+                            </p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Create floating shapes
+            function createFloatingShapes() {
+                const container = document.getElementById('floatingShapes');
+                const shapeCount = 15;
+                
+                for (let i = 0; i < shapeCount; i++) {
+                    const shape = document.createElement('div');
+                    shape.classList.add('shape');
+                    
+                    // Random size between 20px and 100px
+                    const size = Math.random() * 80 + 20;
+                    shape.style.width = `${size}px`;
+                    shape.style.height = `${size}px`;
+                    
+                    // Random position
+                    shape.style.left = `${Math.random() * 100}%`;
+                    shape.style.top = `${Math.random() * 100}%`;
+                    
+                    // Random animation delay and duration
+                    const delay = Math.random() * 5;
+                    const duration = Math.random() * 20 + 10;
+                    shape.style.animationDelay = `${delay}s`;
+                    shape.style.animationDuration = `${duration}s`;
+                    
+                    container.appendChild(shape);
+                }
+            }
+            
+            // Competition filter (only runs if filters exist)
+            const buttons = document.querySelectorAll('.competition-filter');
+            const participants = document.querySelectorAll('.participant-item');
+
+            if (buttons.length > 0) {
+                buttons.forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        buttons.forEach(b => b.classList.remove('active'));
+                        this.classList.add('active');
+                        const compId = this.getAttribute('data-comp-id');
+                        
+                        participants.forEach(p => {
+                            if (compId === 'all' || p.getAttribute('data-comp-id') === compId) {
+                                p.style.display = 'flex';
+                                setTimeout(() => {
+                                    p.style.opacity = '1';
+                                    p.style.transform = 'translateX(0)';
+                                }, 50);
+                            } else {
+                                p.style.opacity = '0';
+                                p.style.transform = 'translateX(-20px)';
+                                setTimeout(() => {
+                                    p.style.display = 'none';
+                                }, 300);
+                            }
+                        });
+                    });
+                });
+            }
+
+            // Countdown Timer
+            function updateCountdown() {
+                const eventDate = new Date("{{ event.event_datetime|date:'c' }}");
+                const now = new Date();
+                const diff = eventDate - now;
+                const statusElement = document.getElementById('eventStatus');
+
+                if (diff < 0) {
+                    statusElement.textContent = 'Event Completed';
+                    statusElement.className = 'event-status status-completed';
+                    statusElement.classList.remove('pulse');
+                    document.getElementById('days').textContent = '00';
+                    document.getElementById('hours').textContent = '00';
+                    document.getElementById('minutes').textContent = '00';
+                    document.getElementById('seconds').textContent = '00';
+                    return;
+                } else if (diff < 3600000) { // Less than 1 hour
+                    statusElement.textContent = 'Event Starting Soon';
+                    statusElement.className = 'event-status status-ongoing pulse';
+                } else {
+                    statusElement.textContent = 'Upcoming Event';
+                    statusElement.className = 'event-status status-upcoming';
+                    statusElement.classList.remove('pulse');
+                }
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                document.getElementById('days').textContent = days.toString().padStart(2,'0');
+                document.getElementById('hours').textContent = hours.toString().padStart(2,'0');
+                document.getElementById('minutes').textContent = minutes.toString().padStart(2,'0');
+                document.getElementById('seconds').textContent = seconds.toString().padStart(2,'0');
+            }
+
+            // Initialize everything
+            createFloatingShapes();
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        });
+    </script>
+</body>
+</html>

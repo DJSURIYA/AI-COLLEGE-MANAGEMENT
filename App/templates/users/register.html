@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee Registration</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+      padding: 20px;
+    }
+
+    .register-container {
+      width: 100%;
+      max-width: 1100px;
+      display: flex;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+      animation: fadeIn 1s ease-out;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .register-left {
+      flex: 1;
+      background: linear-gradient(135deg, #a8dadc, #f1faee);
+      padding: 50px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .register-left::before {
+      content: '';
+      position: absolute;
+      top: -50px;
+      right: -50px;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .register-left::after {
+      content: '';
+      position: absolute;
+      bottom: -80px;
+      left: -80px;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .register-right {
+      flex: 1;
+      background: white;
+      padding: 50px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .logo-icon {
+      font-size: 2.5rem;
+      color: #4e73df;
+      margin-right: 15px;
+    }
+
+    .logo-text {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #34495e;
+    }
+
+    .welcome-text {
+      margin-bottom: 40px;
+    }
+
+    .welcome-text h1 {
+      font-size: 2.2rem;
+      color: #34495e;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .welcome-text p {
+      color: #5a5c69;
+      font-size: 1rem;
+    }
+
+    .features {
+      margin-top: 30px;
+    }
+
+    .feature {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .feature-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(78, 115, 223, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 15px;
+      color: #4e73df;
+    }
+
+    .feature-text {
+      color: #5a5c69;
+      font-size: 0.95rem;
+    }
+
+    .register-form {
+      width: 100%;
+    }
+
+    .form-header {
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .form-header h2 {
+      font-size: 2rem;
+      color: #34495e;
+      font-weight: 700;
+    }
+
+    .form-header p {
+      color: #5a5c69;
+      margin-top: 5px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: #34495e;
+    }
+
+    .input-with-icon {
+      position: relative;
+    }
+
+    .input-with-icon i.left-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #5a5c69;
+      z-index: 2;
+    }
+
+    .input-with-icon i.right-icon {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: #5a5c69;
+      z-index: 2;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 45px 12px 45px;
+      border: 2px solid #e3e6f0;
+      border-radius: 10px;
+      font-size: 1rem;
+      transition: all 0.3s;
+      background: #f8f9fc;
+    }
+
+    .form-control:focus {
+      border-color: #4e73df;
+      box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
+      background: white;
+      outline: none;
+    }
+
+    .btn-register {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, #4e73df, #224abe);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-register:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 7px 15px rgba(78, 115, 223, 0.4);
+    }
+
+    .btn-register:active {
+      transform: translateY(-1px);
+    }
+
+    .btn-register::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: all 0.5s;
+    }
+
+    .btn-register:hover::before {
+      left: 100%;
+    }
+
+    .links {
+      text-align: center;
+      margin-top: 25px;
+    }
+
+    .links a {
+      color: #4e73df;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .links a:hover {
+      text-decoration: underline;
+    }
+
+    .alert {
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .alert-danger {
+      background-color: rgba(220, 53, 69, 0.1);
+      border: 1px solid rgba(220, 53, 69, 0.3);
+      color: #721c24;
+    }
+
+    .pulse {
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      margin: 0 -10px;
+    }
+
+    .col-md-6 {
+      flex: 0 0 50%;
+      padding: 0 10px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .register-container {
+        flex-direction: column;
+        max-width: 600px;
+      }
+      
+      .register-left, .register-right {
+        padding: 40px 30px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .col-md-6 {
+        flex: 0 0 100%;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .register-left, .register-right {
+        padding: 30px 20px;
+      }
+      
+      .welcome-text h1 {
+        font-size: 1.8rem;
+      }
+      
+      .form-header h2 {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="register-container">
+    <div class="register-left">
+      <div class="logo">
+        <div class="logo-icon">
+          <i class="fas fa-chalkboard-teacher"></i>
+        </div>
+        <div class="logo-text">Teacher Portal</div>
+      </div>
+      
+      <div class="welcome-text">
+        <h1>Join Our Faculty</h1>
+        <p>Create your teacher account to access all the features of our portal.</p>
+      </div>
+      
+      <div class="features">
+        <div class="feature">
+          <div class="feature-icon">
+            <i class="fas fa-book-open"></i>
+          </div>
+          <div class="feature-text">Manage your classes and courses</div>
+        </div>
+        
+        <div class="feature">
+          <div class="feature-icon">
+            <i class="fas fa-calendar-alt"></i>
+          </div>
+          <div class="feature-text">Schedule lectures and office hours</div>
+        </div>
+        
+        <div class="feature">
+          <div class="feature-icon">
+            <i class="fas fa-file-alt"></i>
+          </div>
+          <div class="feature-text">Upload grades and assessment reports</div>
+        </div>
+        
+        <div class="feature">
+          <div class="feature-icon">
+            <i class="fas fa-users"></i>
+          </div>
+          <div class="feature-text">Communicate with students and colleagues</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="register-right">
+      <form method="POST" class="register-form">
+        {% csrf_token %}
+        <div class="form-header">
+          <h2>Teacher Registration</h2>
+          <p>Create your account in just a few steps</p>
+        </div>
+
+        <!-- Show form validation errors -->
+        {% if form.errors %}
+          <div class="alert alert-danger" role="alert">
+            <i class="fas fa-times-circle me-2"></i>
+            <div id="form_errors">
+              {% for key, value in form.errors.items %}
+                <strong>{{ value }}</strong>
+              {% endfor %}
+            </div>
+          </div>
+        {% endif %}
+
+        <div class="row">
+          <div class="col-md-6">
+            <div class="form-group">
+              <label for="id_first_name">First Name</label>
+              <div class="input-with-icon">
+                <i class="fas fa-user left-icon"></i>
+                <input type="text" 
+                       name="first_name" 
+                       id="id_first_name" 
+                       class="form-control" 
+                       placeholder="Enter your first name" 
+                       required
+                       {% if form.first_name.value %}value="{{ form.first_name.value }}"{% endif %}>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-md-6">
+            <div class="form-group">
+              <label for="id_last_name">Last Name</label>
+              <div class="input-with-icon">
+                <i class="fas fa-user left-icon"></i>
+                <input type="text" 
+                       name="last_name" 
+                       id="id_last_name" 
+                       class="form-control" 
+                       placeholder="Enter your last name" 
+                       required
+                       {% if form.last_name.value %}value="{{ form.last_name.value }}"{% endif %}>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="id_email">Email Address</label>
+          <div class="input-with-icon">
+            <i class="fas fa-envelope left-icon"></i>
+            <input type="email" 
+                   name="email" 
+                   id="id_email" 
+                   class="form-control" 
+                   placeholder="Enter your email" 
+                   required
+                   {% if form.email.value %}value="{{ form.email.value }}"{% endif %}>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="id_username">Username</label>
+          <div class="input-with-icon">
+            <i class="fas fa-at left-icon"></i>
+            <input type="text" 
+                   name="username" 
+                   id="id_username" 
+                   class="form-control" 
+                   placeholder="Choose a username" 
+                   required
+                   {% if form.username.value %}value="{{ form.username.value }}"{% endif %}>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6">
+            <div class="form-group">
+              <label for="password1">Password</label>
+              <div class="input-with-icon">
+                <i class="fas fa-lock left-icon"></i>
+                <input type="password" name="password1" id="password1" class="form-control" minlength="9" required />
+                <i class="fas fa-eye right-icon toggle-password" id="togglePassword1"></i>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-md-6">
+            <div class="form-group">
+              <label for="password2">Confirm Password</label>
+              <div class="input-with-icon">
+                <i class="fas fa-lock left-icon"></i>
+                <input type="password" name="password2" id="password2" class="form-control" minlength="9" required />
+                <i class="fas fa-eye right-icon toggle-password" id="togglePassword2"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-register pulse">
+          <i class="fas fa-user-plus me-2"></i> Create Account
+        </button>
+
+        <div class="links">
+          <a href="{% url 'login' %}">Already have an account? Login here</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Function to toggle password visibility
+    function togglePassword(inputId, element) {
+      const input = document.getElementById(inputId);
+      if (input.type === "password") {
+        input.type = "text";
+        element.classList.remove("fa-eye");
+        element.classList.add("fa-eye-slash");
+      } else {
+        input.type = "password";
+        element.classList.remove("fa-eye-slash");
+        element.classList.add("fa-eye");
+      }
+    }
+
+    // Add event listeners for password toggle
+    document.addEventListener('DOMContentLoaded', function() {
+      // Password field 1
+      const togglePassword1 = document.getElementById('togglePassword1');
+      const passwordInput1 = document.getElementById('password1');
+      
+      if (togglePassword1) {
+        togglePassword1.addEventListener('click', function() {
+          const type = passwordInput1.getAttribute('type') === 'password' ? 'text' : 'password';
+          passwordInput1.setAttribute('type', type);
+          this.classList.toggle('fa-eye');
+          this.classList.toggle('fa-eye-slash');
+        });
+      }
+      
+      // Password field 2
+      const togglePassword2 = document.getElementById('togglePassword2');
+      const passwordInput2 = document.getElementById('password2');
+      
+      if (togglePassword2) {
+        togglePassword2.addEventListener('click', function() {
+          const type = passwordInput2.getAttribute('type') === 'password' ? 'text' : 'password';
+          passwordInput2.setAttribute('type', type);
+          this.classList.toggle('fa-eye');
+          this.classList.toggle('fa-eye-slash');
+        });
+      }
+      
+      // Form submission
+      const registerForm = document.querySelector('form');
+      if (registerForm) {
+        registerForm.addEventListener('submit', function(e) {
+          const submitBtn = this.querySelector('button[type="submit"]');
+          
+          // Get form values
+          const first_name = document.getElementById('id_first_name').value.trim();
+          const last_name = document.getElementById('id_last_name').value.trim();
+          const email = document.getElementById('id_email').value.trim();
+          const username = document.getElementById('id_username').value.trim();
+          const password1 = document.getElementById('password1').value.trim();
+          const password2 = document.getElementById('password2').value.trim();
+          
+          // Basic validation
+          if (!first_name || !last_name || !email || !username || !password1 || !password2) {
+            e.preventDefault();
+            alert('Please fill in all fields');
+            return false;
+          }
+          
+          // Check if passwords match
+          if (password1 !== password2) {
+            e.preventDefault();
+            alert('Passwords do not match');
+            return false;
+          }
+          
+          // Check password length
+          if (password1.length < 9) {
+            e.preventDefault();
+            alert('Password must be at least 9 characters long');
+            return false;
+          }
+          
+          // Change button text to show loading
+          submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i> Creating Account...';
+          submitBtn.classList.remove('pulse');
+          
+          return true;
+        });
+      }
+      
+      // Add animation to form elements
+      const formInputs = document.querySelectorAll('.form-control');
+      formInputs.forEach((input, index) => {
+        input.style.animationDelay = `${index * 0.1}s`;
+      });
+    });
+  </script>
+</body>
+</html>
